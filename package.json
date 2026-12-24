@@ -1,0 +1,19 @@
+{
+  "name": "bookpet-app",
+  "version": "1.4.2",
+  "private": true,
+  "description": "BookPet 像素书宠 · 阅读记录 App（Capacitor 打包 Android APK，支持应用内热更新 HTML）",
+  "scripts": {
+    "sync": "npx cap sync android",
+    "open": "npx cap open android",
+    "apk": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "^6.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

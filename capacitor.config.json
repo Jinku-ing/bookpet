@@ -1,0 +1,17 @@
+{
+  "appId": "com.bookpet.reader",
+  "appName": "像素书宠",
+  "webDir": "www",
+  "androidScheme": "https",
+  "android": {
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "CapacitorCookies": {
+      "enabled": true
+    }
+  }
+}
