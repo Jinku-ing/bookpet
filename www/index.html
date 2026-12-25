@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="bp-version" content="1.4.5">
+<meta name="bp-version" content="1.4.6">
 <meta name="theme-color" content="#d9d4c6">
 <title>像素书宠 BookPet · 我的书宠</title>
 <!--BOOKPET_HOT_OK-->
@@ -63,8 +63,8 @@ button:focus-visible{outline:2px dashed var(--ink);outline-offset:2px}
 .fnum{font-family:'PStart','FPixel',var(--cjk);letter-spacing:0}
 
 /* ============ 抖动纹理（点阵，非渐变） ============ */
-.d75{background-image:--tex-d75;background-size:2px 2px}
-.rule{flex:1;height:3px;background-image:--tex-rule;background-size:6px 3px;background-repeat:repeat-x}
+.d75{background-image:var(--tex-d75);background-size:2px 2px}
+.rule{flex:1;height:3px;background-image:var(--tex-rule);background-size:6px 3px;background-repeat:repeat-x}
 .scan{position:absolute;inset:0;pointer-events:none;z-index:60;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='3'%3E%3Crect y='2' width='1' height='1' fill='%23000' fill-opacity='0.05'/%3E%3C/svg%3E");background-size:1px 3px}
 
 /* ============ 阶梯圆角系统 ============ */
@@ -135,14 +135,14 @@ button:focus-visible{outline:2px dashed var(--ink);outline-offset:2px}
 .mstat .n{font-size:16px}
 .mstat .l{font-size:14px;color:var(--g2)}
 .mstat canvas{margin-top:4px}
-.today-sep{height:3px;margin:12px -12px 10px;background-image:--tex-sep;background-size:6px 3px}
+.today-sep{height:3px;margin:12px -12px 10px;background-image:var(--tex-sep);background-size:6px 3px}
 .fb-head{display:flex;justify-content:space-between;align-items:baseline}
 .fb-head .t{font-size:14px;letter-spacing:1px}
 .fb-head .goal{font-family:'PStart',var(--cjk);font-size:10px;color:var(--g)}
 .track{position:relative;height:32px;margin-top:8px;border:2px solid var(--ink);background:var(--paper2);overflow:hidden}
 .track .pellets{position:absolute;inset:0;display:flex;align-items:center;padding-left:36px}
 .pl{width:6px;height:6px;background:var(--ink);margin-right:4px;flex:none}
-.pl.d{background-image:--tex-pld;background-size:2px 2px}
+.pl.d{background-image:var(--tex-pld);background-size:2px 2px}
 .pl.eaten{width:3px;height:3px;background:var(--g);margin-right:7px}
 .eater{position:absolute;top:-1px;left:0;transition:left .3s steps(5)}
 .fb-foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;gap:8px}
@@ -228,8 +228,8 @@ button:focus-visible{outline:2px dashed var(--ink);outline-offset:2px}
 .cal-week span{text-align:center;font-size:14px;color:var(--g2)}
 #calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .cal-cell{width:100%;aspect-ratio:1;display:grid;place-items:center;background:var(--paper2)}
-.cal-cell.lv0{background-image:--tex-cal0;background-size:4px 4px}
-.cal-cell.lv3{background-image:--tex-cal3;background-size:2px 2px}
+.cal-cell.lv0{background-image:var(--tex-cal0);background-size:4px 4px}
+.cal-cell.lv3{background-image:var(--tex-cal3);background-size:2px 2px}
 .cal-cap{display:flex;justify-content:space-between;font-size:14px;color:var(--g2);margin-top:8px}
 .cal-cap .lg{display:flex;gap:4px;align-items:center}
 .cal-cap .lg i{width:7px;height:7px;display:block}
@@ -269,7 +269,7 @@ button:focus-visible{outline:2px dashed var(--ink);outline-offset:2px}
 .tag{border:2px solid var(--ink);padding:3px 8px;font-size:14px;letter-spacing:.5px;background-color:var(--paper2);--behind:var(--paper)}
 .tag:nth-child(odd){transform:translateY(2px)}
 .tag.solid{background:var(--ink);color:var(--paper)}
-.tag.d75{color:var(--paper);background-image:--tex-d75;background-size:2px 2px}
+.tag.d75{color:var(--paper);background-image:var(--tex-d75);background-size:2px 2px}
 .tag.d25{color:var(--ink2)}
 .tag.ghost{color:var(--g2);border-color:var(--g2)}
 .ai-say{display:flex;gap:8px;margin-top:2px;align-items:flex-start}
@@ -289,7 +289,7 @@ button:focus-visible{outline:2px dashed var(--ink);outline-offset:2px}
 .rp-toggle{display:flex;gap:8px;margin-top:11px}
 .rp-toggle button{flex:1;border:2px solid var(--ink);background:var(--paper2);padding:6px 0;font-size:14px;letter-spacing:2px;--behind:var(--paper)}
 .rp-toggle button.on{background:var(--ink);color:var(--paper)}
-.rp-sep{height:3px;margin:11px -12px;background-image:--tex-sep;background-size:6px 3px}
+.rp-sep{height:3px;margin:11px -12px;background-image:var(--tex-sep);background-size:6px 3px}
 .rp-viz{border:2px solid var(--ink);background:var(--paper2);padding:9px;--behind:var(--paper)}
 .rp-viz canvas{width:100%;height:auto}
 .rp-viz-cap{font-size:14px;color:var(--g2);margin-top:6px}
@@ -841,7 +841,7 @@ canvas{max-width:100%}
 .bestrow .bk{flex:none;white-space:nowrap}
 .bestrow .bv{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
 .sb-hint.hit{color:var(--ink2)}
-/* 成就墙格子：第一行「路线名·阶段名」两行内截断，第二行状态（已解锁·第 N 阶 / 🔒 未解锁）；整格可点 */
+/* 成就墙格子：上行路线名、下行阶段名（1.4.6 起不再显示状态行）；整格可点 */
 .bdg{gap:2px;justify-content:flex-start}
 .bdg .bn{font-size:clamp(12px,3.3vw,14px);line-height:1.3;height:2.6em;min-height:2.6em;max-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-align:center;color:var(--ink);width:100%;margin-top:1px}
 .bdg.lock .bn{color:var(--g)}
@@ -862,6 +862,64 @@ canvas{max-width:100%}
 @keyframes bpflash{0%,49%{box-shadow:4px 4px 0 var(--shadow),inset 0 0 0 3px var(--acc)}50%,100%{box-shadow:4px 4px 0 var(--shadow)}}
 .tier.just{animation:bpflash .5s steps(1) 3}
 .tier.cur{background:var(--paper2)}
+
+/* ============ 1.4.6 追加：自定义封面 / 投喂粮种 / 报告图表 / 成就墙两行名称 ============ */
+/* 书卡与详情页封面左上角的「封面」按钮（像素描边 + 硬阴影） */
+.bcard .cov .ccov,.d-cover .ccov{position:absolute;top:5px;left:5px;z-index:5;border:1px solid var(--ink);background:var(--paper2);color:var(--ink);font-size:14px;line-height:1.3;padding:0 5px;--behind:var(--paper);box-shadow:2px 2px 0 var(--shadow)}
+.bcard .cov .ccov:active,.d-cover .ccov:active{transform:translate(1px,1px);box-shadow:none}
+.bcard .cov img.keep,.d-cover img.keep{filter:none}
+/* 自定义封面弹窗：固定头部 / 可滚动内容 / 固定按钮 */
+.cbox.covbox{width:min(92vw,480px);max-height:calc(var(--bpvh,100vh)*.88);display:flex;flex-direction:column;padding:14px;overflow:hidden;--behind:var(--bg)}
+.covbox .covscroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-top:10px;padding:0 2px}
+.covbox .cbtns{flex:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px;padding-top:10px;border-top:2px solid var(--ink)}
+.covprev{width:138px;height:186px;margin:0 auto 4px;display:grid;place-items:center;background:var(--paper2);--behind:var(--paper)}
+.covprev img,.covprev canvas{width:120px;height:160px;border:2px solid var(--ink);box-sizing:border-box}
+.covprev img.gimg{filter:grayscale(1) contrast(1.08)}
+.covsec{margin-top:12px}
+.covlab{font-size:14px;color:var(--ink);letter-spacing:.5px;margin-bottom:6px}
+.covrow{display:flex;align-items:flex-start;gap:8px;margin-top:6px}
+.covrow .k{flex:none;width:3em;font-size:14px;color:var(--g2);line-height:32px}
+.covopts{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px}
+.copt{position:relative;width:34px;height:34px;border:2px solid var(--ink);background:var(--paper2);padding:0;display:grid;place-items:center;--behind:var(--paper)}
+.copt.wide{width:auto;min-width:48px;padding:0 8px;font-size:14px;color:var(--ink);line-height:1.2}
+.copt.swatch{width:30px;height:30px}
+.copt.on{outline:2px solid var(--ink);outline-offset:2px;background:var(--ink)}
+.copt.on.wide{color:var(--paper)}
+.copt:active{transform:translate(1px,1px)}
+.copt canvas{display:block}
+.covnote{font-size:14px;color:var(--g2);line-height:1.5;margin-top:6px}
+.covsw{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--ink);line-height:1.5}
+.covsw .sw:disabled{opacity:.4}
+/* 投喂粮种选择行 + 选择弹窗 */
+.fgrain{display:flex;align-items:center;gap:9px;margin-top:8px;padding:7px 10px;border:2px solid var(--ink);background:var(--paper2);width:100%;text-align:left;--behind:var(--paper)}
+.fgrain:active{transform:translate(1px,1px)}
+.fgrain .fg-ic{flex:none;line-height:0;width:24px;height:24px;display:grid;place-items:center}
+.fgrain .fg-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.fgrain .fg-tx b{font-weight:normal;font-size:14px;color:var(--ink);line-height:1.4}
+.fgrain .fg-tx i{font-style:normal;font-size:14px;color:var(--g2);line-height:1.4;overflow-wrap:anywhere}
+.fgrain.pick .fg-tx i{color:var(--ink)}
+.fgrain .fg-chg{flex:none;font-size:14px;color:var(--ink);border:1px solid var(--ink);background:var(--paper);padding:1px 7px;white-space:nowrap}
+.gopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gopt{display:flex;align-items:center;gap:8px;min-width:0;padding:8px;border:2px solid var(--ink);background:var(--paper2);text-align:left;--behind:var(--paper)}
+.gopt:active{transform:translate(1px,1px)}
+.gopt .gi{flex:none;line-height:0;width:26px;height:26px;display:grid;place-items:center}
+.gopt .gi canvas{max-width:26px;max-height:26px}
+.gopt .gt{flex:1;min-width:0;font-size:14px;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
+.gopt .gt b{display:block;font-weight:normal}
+.gopt small{display:block;font-size:14px;color:var(--g2);line-height:1.35}
+.gopt.on{background:var(--ink)}
+.gopt.on .gt,.gopt.on small{color:var(--paper)}
+/* 报告图表：画布按设备像素比放大，数字清晰 */
+.rp-viz canvas{display:block;margin:0 auto}
+/* 成就墙：上行路线名、下行阶段名，两行完整显示；不再有状态行与锁符号 */
+.card.bwallcard{padding:6px 5px} /* 成就墙卡片左右留白收紧，给两行名称让出宽度 */
+.bwall .bdg{padding:5px 1px;gap:1px}
+.bdg .bn,.bdg .bs{display:block;width:100%;height:auto;min-height:0;max-height:none;white-space:nowrap;overflow:visible;font-size:clamp(12px,3.6vw,14px);line-height:1.45;text-align:center;letter-spacing:0;-webkit-line-clamp:unset;-webkit-box-orient:initial;overflow-wrap:normal;color:var(--ink);text-overflow:clip;font-family:var(--cjk)}
+.bdg .bs{color:var(--ink2)}
+.bdg.lock .bn,.bdg.lock .bs{color:var(--g)}
+.bdg .bp{display:none}
+.bdg .ic canvas+canvas{display:none}
+.bdg .ic{margin-top:2px}
 </style>
 </head>
 <body>
@@ -955,6 +1013,11 @@ canvas{max-width:100%}
                     <div class="pellets" id="pellets"></div>
                     <div class="eater" id="eater"></div>
                   </div>
+                  <button class="fgrain pxc p1" id="grainRow" type="button" aria-haspopup="dialog">
+                    <span class="fg-ic" id="grainIc" aria-hidden="true"></span>
+                    <span class="fg-tx"><b>投喂粮种</b><i id="grainName">自动匹配 · 按书架主粮</i></span>
+                    <span class="fg-chg">更换</span>
+                  </button>
                   <div class="fb-foot">
                     <span class="fb-note">读 1 分钟 = 投喂 1 颗像素粮</span>
                     <button class="btn pxc p1" id="feedBtn">+5 投喂</button>
@@ -1160,7 +1223,7 @@ canvas{max-width:100%}
               </div>
 
               <div class="sec-tag"><b>BADGE·WALL</b><i>成就徽章墙</i><small id="bdgLit">0/8&nbsp;满阶</small><em class="rule"></em></div>
-              <div class="card pxc">
+              <div class="card pxc bwallcard">
                 <div class="bwall" id="badgeWall"></div>
               </div>
 
@@ -1382,6 +1445,47 @@ canvas{max-width:100%}
     <p class="ctitle">本次投喂给谁？</p>
     <div class="speclist" id="feedTargets"></div>
     <div class="cbtns"><button class="btn sm ghost pxc p1" id="feedCancel">取消</button></div>
+  </div>
+</div>
+<div class="cfirm" id="covDlg" hidden>
+  <div class="cbox pxc p1 covbox" role="dialog" aria-modal="true" aria-labelledby="covTitle">
+    <!-- 固定头部：标题 + 书名 + 右上角关闭 -->
+    <div class="abhead">
+      <div class="abhead-t"><div class="ctitle" id="covTitle" style="margin:0">自定义封面</div><p class="addhead" id="covBook"></p></div>
+      <button class="abx pxc p1" id="covClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="covscroll" id="covScroll">
+      <div class="covprev pxc p1" id="covPrev"></div>
+      <input type="file" id="covFile" accept="image/*" hidden>
+      <div class="covsec">
+        <div class="covlab">封面图片</div>
+        <div class="foodbtns">
+          <button class="btn sm ghost pxc p1" id="covPick" type="button">选择图片</button>
+          <button class="btn sm ghost pxc p1" id="covRemove" type="button" hidden>移除图片</button>
+        </div>
+        <p class="covnote">图片会居中裁成 3:4 并压缩后保存在本机；默认转为黑白，贴合掌机风格。</p>
+      </div>
+      <div class="covsec">
+        <div class="covlab">像素封面样式</div>
+        <div class="covrow"><span class="k">底色</span><span class="covopts" id="covBgs"></span></div>
+        <div class="covrow"><span class="k">底纹</span><span class="covopts" id="covPats"></span></div>
+        <div class="covrow"><span class="k">主图</span><span class="covopts" id="covMotifs"></span></div>
+        <p class="covnote">没有上传图片时显示像素封面；主图默认跟随这本书的配粮。</p>
+      </div>
+      <label class="covsw"><button class="sw" id="covColor" type="button" aria-label="保留原图彩色"><i></i></button><span>保留原图彩色（不转黑白）</span></label>
+    </div>
+    <div class="cbtns">
+      <button class="btn sm ghost pxc p1" id="covReset" type="button">恢复默认</button>
+      <button class="btn sm ghost pxc p1" id="covCancel" type="button">取消</button>
+      <button class="btn sm pxc p1" id="covSave" type="button">保存封面</button>
+    </div>
+  </div>
+</div>
+<div class="cfirm" id="grainDlg" hidden>
+  <div class="cbox pxc p1">
+    <p class="ctitle">投喂粮种 · 选一种粮来投喂</p>
+    <div class="gopts" id="grainOpts"></div>
+    <div class="cbtns"><button class="btn sm ghost pxc p1" id="grainCancel" type="button">取消</button></div>
   </div>
 </div>
 <div class="cfirm" id="bdgDlg" hidden>
@@ -1836,6 +1940,26 @@ const SHP={
   heart:null,
 };
 SHP.bone=SPR.bone; SHP.heart=SPR.heart; SHP.fish=SPR.fish;
+/* 独眼软糖（眼）与胡萝卜丁（胡萝卜）的粮粒图：粮种选择、年度书单与详情页共用 */
+SHP.eye=[
+  "..0000..",
+  ".044440.",
+  "04444440",
+  "04411440",
+  "04411440",
+  ".044440.",
+  "..0000..",
+  "........"];
+SHP.carrot=[
+  "0.0.....",
+  ".00.....",
+  "04440...",
+  "044440..",
+  ".04440..",
+  ".04440..",
+  "..440...",
+  "..40....",
+  "...0...."];
 /* 独眼软糖（眼睛）与胡萝卜丁（胡萝卜）的专用像素图标 */
 SHP.eye=[
   "..0000..",
@@ -1865,13 +1989,15 @@ function coverCanvas(b,W,H){
   /* 封面底色 / 网格 / 主体像素全部取自当前主题色板（bpCoverPal）：默认主题保持原始米灰，其他主题随 ink / bg / paper 变化 */
   const CP=bpCoverPal();
   const bgs=CP.bgs;
-  ctx.fillStyle=bgs[b.seed%4];ctx.fillRect(0,0,W,H);
+  const CE=b.coverEdit||{}; /* 自定义封面样式（「封面」弹窗里选的底色 / 底纹 / 主图），没选过就按书的 seed 生成 */
+  const bgIdx=(CE.bg!=null&&CE.bg>=0&&CE.bg<4)?CE.bg:((b.seed||0)%4);
+  ctx.fillStyle=bgs[bgIdx];ctx.fillRect(0,0,W,H);
   const ink=CP.ink,g1=CP.g1,g2=CP.g2,g3=CP.g3,g4=CP.g4,hi=CP.hi;
-  const gid=(b.food&&b.food.main)?b.food.main.id:'brick';
-  const sd=b.seed;
+  const gid=CE.motif||((b.food&&b.food.main)?b.food.main.id:'brick');
+  const sd=b.seed||0;
   const rnd=function(n){return (sd*7+n*13)%n};
   /* 满版底纹（点阵/条纹/网格/噪点，随 seed 变化） */
-  const kind=sd%4;
+  const kind=(CE.pat!=null&&CE.pat>=0&&CE.pat<4)?CE.pat:(sd%4);
   ctx.fillStyle=g4;
   if(kind===0){for(let y=6;y<H-4;y+=6)for(let x=10;x<W-4;x+=6)ctx.fillRect(x,y,3,3);}
   else if(kind===1){for(let x=10;x<W-4;x+=8)ctx.fillRect(x,4,2,H-8);}
@@ -3051,17 +3177,12 @@ function renderGrid(){
   pageItems.forEach(function(b,i){
     const c=document.createElement('article');c.className='bcard pxc s-'+b.st;c.style.animationDelay=(i*40)+'ms';
     const cov=document.createElement('div');cov.className='cov';
-    if(b.img){
-      const im=document.createElement('img');im.className='gimg';im.src=b.img;im.alt=b.t+' 封面';
-      im.onerror=function(){im.replaceWith(coverCanvas(b,156,208))};
-      cov.appendChild(im);
-    }else{
-      cov.appendChild(coverCanvas(b,156,208));
-    }
+    bpCoverInto(cov,b,156,208);
     if(!paw&&st==='done'){
       const s=document.createElement('div');s.className='stamp';s.textContent='已养成';
       cov.appendChild(s);
     }
+    bpCoverBtn(cov,b); /* 「封面」入口：自定义封面 */
     c.appendChild(cov);
     const eb=document.createElement('button');eb.className='cedit';eb.type='button';
     eb.textContent='编辑';eb.title='编辑书名 / 作者';
@@ -3324,11 +3445,8 @@ function renderDetail(){
   /* 1. 基本信息 */
   const top=document.createElement('div');top.className='card d-top pxc';
   const cov=document.createElement('div');cov.className='d-cover';
-  if(b.img){
-    const im=document.createElement('img');im.className='gimg';im.src=b.img;im.alt=b.t+' 封面';
-    im.onerror=function(){im.replaceWith(coverCanvas(b))};
-    cov.appendChild(im);
-  }else cov.appendChild(coverCanvas(b,156,208));
+  bpCoverInto(cov,b,156,208);
+  bpCoverBtn(cov,b); /* 「封面」入口：自定义封面 */
   if(b.st==='done'){
     const s=document.createElement('div');s.className='stamp';s.textContent='已养成';
     cov.appendChild(s);
@@ -3807,6 +3925,45 @@ function petFeedCredit(idx,grainId,weight){
   }
   saveData();
 }
+/* ============ 投喂粮种选择 ============
+   auto = 按书架主粮自动匹配（默认，保持原有行为）；手动指定后，每次投喂都记到该书宠的这一粮种上，
+   会影响饮食比例与 Lv4 / Lv8 的进化分支。选择结果随快照保存。 */
+const GRAIN_AUTO='auto';
+function feedGrainOf(){const g=state.feedGrain;return (g&&g!==GRAIN_AUTO&&grainObj(g))?g:null}
+function grainShapeOf(id){const g=grainObj(id);return g?(SHP[g.shape]||SHP.crumbs):SHP.crumbs}
+function renderGrainRow(){
+  const row=$('grainRow');if(!row)return;
+  const g=feedGrainOf(),ic=$('grainIc');
+  ic.innerHTML='';
+  ic.appendChild(g?sprCanvas(grainShapeOf(g),2,PAL):sprCanvas(SPR.bowl,2,PAL));
+  $('grainName').textContent=g?(grainObj(g).name+' · 手动指定'):'自动匹配 · 按书架主粮';
+  row.classList.toggle('pick',!!g);
+  row.title=g?('当前投喂粮种：'+grainObj(g).name+'（点按可更换）'):'当前投喂粮种：自动匹配（点按可更换）';
+}
+function openGrainChooser(){
+  const w=$('grainOpts');w.innerHTML='';
+  const cur=state.feedGrain||GRAIN_AUTO;
+  const mk=function(id,ic,name,note){
+    const b=document.createElement('button');b.type='button';b.className='gopt pxc p1'+(cur===id?' on':'');
+    const gi=document.createElement('span');gi.className='gi';gi.appendChild(ic);b.appendChild(gi);
+    const gt=document.createElement('span');gt.className='gt';
+    const n1=document.createElement('b');n1.textContent=name;gt.appendChild(n1);
+    const n2=document.createElement('small');n2.textContent=note;gt.appendChild(n2);
+    b.appendChild(gt);
+    b.onclick=function(){
+      state.feedGrain=id;saveData();renderGrainRow();
+      $('grainDlg').hidden=true;
+      toast(id===GRAIN_AUTO?'投喂粮种：自动匹配（按书架主粮）':'投喂粮种已切换为「'+name+'」');
+    };
+    w.appendChild(b);
+  };
+  mk(GRAIN_AUTO,sprCanvas(SPR.bowl,2,cur===GRAIN_AUTO?PL:PAL),'自动匹配','按书架主粮自动选择');
+  STYLE_DB.forEach(function(g){
+    mk(g.id,sprCanvas(grainShapeOf(g.id),2,cur===g.id?PL:PAL),g.name,g.id==='brick'?'无法归类时的杂粮':'手动指定');
+  });
+  pxify(w);
+  $('grainDlg').hidden=false;
+}
 function domGrainOf(W){
   let g=null,v=-1;
   for(const k in W){if(W[k]>v){v=W[k];g=k}}
@@ -3882,7 +4039,7 @@ function doFeed(ev){
   })();
   const credit=function(idx){
     if(idx==null)return;
-    petFeedCredit(idx,domG,5);
+    petFeedCredit(idx,feedGrainOf()||domG,5); /* 手动选了粮种就记到该粮种，否则按书架主粮 */
     renderPetCard();
     if($('petbox').classList.contains('on'))renderPetBox();
   };
@@ -4395,6 +4552,7 @@ function listEmpty(box,text){
 }
 /* 版本日志（静态 · 最新在前） */
 const VLOG=[
+  {v:"v2.16",d:"12-25",t:"书架：书卡与详情页新增「封面」入口，可上传封面图片、调整像素封面的底色 / 底纹 / 主图；投喂页新增「投喂粮种」选择（自动匹配或指定标准粮）；报告图表按屏幕像素密度重绘，数字与坐标轴放大到 12～14px，本月视图改为最近 7 天；成就墙去掉状态文字与锁符号，改为上下两行名称完整显示；修复点阵纹理未随主题显示的问题"},
   {v:"v2.15",d:"12-25",t:"同步：单书时长 / 分类到账后自动修正配粮（杂粮碎 → 标准粮），累计 0 分钟且未读完的书归入待领养；报告：阅读统计接口不可用时按书籍累计时长兜底估算年度趋势 / 本月分钟 / 阅读天数 / 连续天数，修复「最快养成 0 分钟」；年度书单每页 8 本分页；书架新增搜索框（书名 / 作者）；成就墙改为「路线名·阶段名 + 状态」，点击整格打开路线弹窗设为展示；主题色全量适配像素图标 / 封面 / 点阵纹理 / 遮罩；书架默认每页 5 本"},
   {v:"v2.14",d:"12-25",t:"同步按微信读书 Agent Gateway 1.0.7 规范重写（平铺请求体、指数退避、三级缓存、先书架后时长、按日明细统计）；配色主题 8 槽位更新为 海 / 天空 / 森林 / 梦幻 并加入三只书宠的像素微互动；应用图标、favicon 与头像更新"},
   {v:"v2.13",d:"12-24",t:"添加书籍弹窗改为固定头部 / 可滚动内容 / 固定底部按钮三段式；微信读书同步改为书单先入库、单书时长逐本补充，按 bookId 记录每书同步状态并支持断点续传"},
@@ -4485,20 +4643,12 @@ function renderBadges(){
     d.setAttribute('role','button');d.tabIndex=0;
     const ic=document.createElement('span');ic.className='ic';
     ic.appendChild(sprCanvas(SPR[rt.ic],2,locked?GRY:PAL));
-    if(locked)ic.appendChild(sprCanvas(SPR.lock,1,GRY));
     d.appendChild(ic);
-    /* 第一行：路线名 · 当前展示的阶段名（两行内截断） */
+    /* 两行名称：上行路线名、下行当前展示的阶段名，完整显示；不再有「已解锁 / 未解锁」文字与锁符号 */
     const n=document.createElement('span');n.className='bn';
-    n.textContent=rt.name+'·'+rt.tiers[shown].n;d.appendChild(n);
-    /* 第二行：状态（已解锁·第 N 阶 / 锁 + 未解锁） */
-    const tl=document.createElement('span');tl.className='bp'+(locked?' no':'');
-    if(locked){
-      const lk=document.createElement('span');lk.className='lk';lk.appendChild(sprCanvas(SPR.lock,1,GRY));tl.appendChild(lk);
-      tl.appendChild(document.createTextNode('未解锁'));
-    }else{
-      tl.textContent='已解锁·第'+(shown+1)+'阶';
-    }
-    d.appendChild(tl);
+    n.textContent=rt.name;d.appendChild(n);
+    const sn=document.createElement('span');sn.className='bs';
+    sn.textContent=rt.tiers[shown].n;d.appendChild(sn);
     d.title=rt.name+' · '+rt.tiers[shown].n+' · '+(locked?'未解锁 · 达成「'+rt.tiers[0].c+'」后点亮':('已解锁 '+(shown+1)+'/4 阶'+(atT?' · 获得于 '+atT:'')))+' · 点击查看各阶进度并设置展示';
     const open=function(){openRouteDlg(rt)};
     d.onclick=open;
@@ -4665,6 +4815,7 @@ function eatAnim(){
 
 /* ============ 记录页 ============ */
 function renderLog(){
+  try{renderGrainRow()}catch(e){} /* 投喂粮种：图标与名称按当前主题色板重画 */
   // 星期表头
   const wk=$('calWeek');wk.innerHTML='';
   '一二三四五六日'.split('').forEach(function(x){
@@ -4724,6 +4875,92 @@ function renderBackfillChips(){
 }
 
 /* ============ 报告页 ============ */
+/* ============ 报告图表：按设备像素比重绘，数字与坐标轴 12～14px ============ */
+const BP_CJK="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif";
+/* 最近 7 天（含今天）：跨月时自动回读历史月明细 */
+function last7Days(){
+  const out=[],now=new Date();
+  for(let k=6;k>=0;k--){
+    const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-k);
+    const ym=d.getFullYear()+'-'+pad(d.getMonth()+1),di=d.getDate()-1;
+    const arr=(ym===WORK_YM)?HEAT:(((state||{}).months||{})[ym]||[]);
+    out.push({v:Math.max(0,+arr[di]||0),m:d.getMonth()+1,d:d.getDate(),wd:d.getDay()});
+  }
+  return out;
+}
+function drawRpChart(month,vals,d7){
+  const cv=$('rpCanvas');
+  const dpr=Math.min(3,Math.max(1,window.devicePixelRatio||1));
+  const cssW=Math.max(240,Math.floor((cv.parentElement.clientWidth-18)||300)); /* 量的是卡片内容区宽度（扣掉内边距 18px），不受上一次写入的画布宽度影响 */
+  const cssH=month?172:158;
+  cv.width=Math.round(cssW*dpr);cv.height=Math.round(cssH*dpr);
+  cv.style.width=cssW+'px';cv.style.height=cssH+'px';
+  const ctx=cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,cssW,cssH);
+  const n=vals.length,padL=46,padR=8,pitch=(cssW-padL-padR)/n;
+  const top=30,base=cssH-(month?50:36),plotH=base-top;
+  const maxV=vals.reduce(function(a,b){return Math.max(a,+b||0)},0);
+  const mx=Math.max(maxV,month?10:60);
+  /* 横向虚线网格 + 左侧刻度值（12px） */
+  ctx.font='12px PStart,'+BP_CJK;
+  ctx.textBaseline='middle';
+  [0,.25,.5,.75,1].forEach(function(f){
+    const y=Math.round(base-plotH*f);
+    ctx.fillStyle=PAL['4'];
+    for(let x=padL;x<cssW-padR;x+=4)ctx.fillRect(x,y,2,1);
+    ctx.fillStyle=PAL['2'];ctx.textAlign='right';
+    ctx.fillText(String(Math.round(mx*f)),padL-6,y);
+  });
+  /* 柱子 */
+  const bars=[],bw=Math.max(6,Math.floor(pitch*(month?.5:.56)));
+  vals.forEach(function(v0,i){
+    const v=+v0||0,x=Math.round(padL+pitch*i+(pitch-bw)/2);
+    if(v>0){
+      const h=Math.max(4,Math.round(v/mx*plotH)),y=base-h;
+      ctx.fillStyle=month?(i===n-1?PAL['0']:(v<40?PAL['3']:(v<60?PAL['2']:PAL['0']))):((i+1)===WORK_MONTH?PAL['0']:PAL['2']);
+      ctx.fillRect(x,y,bw,h);
+    }
+    bars.push({v:v,x:x,w:bw,cx:padL+pitch*(i+.5)});
+  });
+  /* 基线 */
+  ctx.fillStyle=PAL['0'];ctx.fillRect(padL-2,base,cssW-padL-padR+4,2);
+  /* 每根柱子上方的数字（12px）：放不下时跳过，但最大值一定显示 */
+  ctx.font='12px PStart,'+BP_CJK;ctx.textAlign='center';ctx.textBaseline='bottom';
+  const labs=bars.map(function(b2){return {t:String(b2.v),cx:b2.cx,show:b2.v>0}}).map(function(l){l.w=ctx.measureText(l.t).width;return l});
+  let mi=0;bars.forEach(function(b2,i){if(b2.v>bars[mi].v)mi=i});
+  const vis=labs.map(function(){return false});
+  if(labs[mi].show)vis[mi]=true;
+  const half=function(i){return labs[i].w/2+2};
+  let edge=labs[mi].show?labs[mi].cx-half(mi):-1e9; /* 最大值左侧：从右往左，放得下才画 */
+  for(let i=mi-1;i>=0;i--){if(!labs[i].show)continue;if(labs[i].cx+half(i)<=edge){vis[i]=true;edge=labs[i].cx-half(i)}}
+  edge=labs[mi].show?labs[mi].cx+half(mi):-1e9; /* 最大值右侧：从左往右 */
+  for(let i=mi+1;i<n;i++){if(!labs[i].show)continue;if(labs[i].cx-half(i)>=edge){vis[i]=true;edge=labs[i].cx+half(i)}}
+  labs.forEach(function(l,i){
+    if(!vis[i])return;
+    ctx.fillStyle=(month?i===n-1:(i+1)===WORK_MONTH)?PAL['0']:PAL['2'];
+    ctx.fillText(l.t,l.cx,base-Math.max(4,Math.round(bars[i].v/mx*plotH))-3);
+  });
+  /* 横轴用中文无衬线体（笔画清楚、相邻文字不重叠）：年度 = 月份数字（14px）；最近 7 天 = 日（12px）+ 星期（14px） */
+  ctx.textAlign='center';ctx.textBaseline='top';
+  if(month&&d7){
+    d7.forEach(function(dd,i){
+      const x=padL+pitch*(i+.5);
+      ctx.fillStyle=(i===d7.length-1)?PAL['0']:PAL['2'];
+      ctx.font='12px '+BP_CJK;
+      ctx.fillText(String(dd.d),x,base+8);
+      ctx.font='14px '+BP_CJK;
+      ctx.fillText('周'+'日一二三四五六'[dd.wd],x,base+27);
+    });
+  }else{
+    ctx.font='14px '+BP_CJK;
+    vals.forEach(function(v0,i){
+      ctx.fillStyle=((i+1)===WORK_MONTH)?PAL['0']:PAL['2'];
+      ctx.fillText(String(i+1),padL+pitch*(i+.5),base+8);
+    });
+  }
+  return {w:cssW,h:cssH,dpr:dpr,maxV:maxV};
+}
 function renderReport(){
   const month=state.repMode===0;
   $('rpMonth').classList.toggle('on',month);
@@ -4732,42 +4969,23 @@ function renderReport(){
   $('rpTitle').textContent=month?'本月阅读报告':(WORK_YEAR+' 年度报告');
   $('rpSub').innerHTML='<span class="rp-sys">SCROLL.SYS</span>实时统计 · 生成于 '+nowStr2().slice(5,16);
   $('rpDate').textContent=month?(String(WORK_YEAR%100)+'·'+pad(WORK_MONTH)):String(WORK_YEAR);
-  /* 本月取 HEAT（工作月每日分钟）；年度取 12 个月的真实月度分钟 */
-  const vals=month?HEAT.slice():yearMonths(WORK_YEAR);
+  /* 本月 = 最近 7 天的每日分钟（跨月自动回读历史月明细）；年度 = 12 个月的真实月度分钟 */
+  const d7=month?last7Days():null;
+  const vals=month?d7.map(function(x){return x.v}):yearMonths(WORK_YEAR);
   const total=month?monthSumMin():yearTotalOf(WORK_YEAR);
   const rdDays=month?monthDays(WORK_YM,TODAY+1):yearDays(WORK_YEAR);
-  const estNote=(month?wrEstOn(WORK_YM):yearUsesEst(WORK_YEAR))?' · 按书籍累计时长估算，阅读统计接口恢复后自动校准':'';
+  const sum7=d7?d7.reduce(function(a,x){return a+x.v},0):0,days7=d7?d7.filter(function(x){return x.v>0}).length:0;
+  const estNote=month?(wrEstOn(WORK_YM)?' · 本月累计含书籍时长估算，阅读统计接口恢复后自动校准':''):(yearUsesEst(WORK_YEAR)?' · 按书籍累计时长估算，阅读统计接口恢复后自动校准':'');
   $('rpVizCap').textContent=(month
-    ?('本月每日分钟分布 · 共 '+total+' 分 · '+rdDays+' 天有阅读')
+    ?('最近 7 天（'+d7[0].m+'/'+d7[0].d+' – '+d7[6].m+'/'+d7[6].d+'）每日分钟 · 7 天共 '+sum7+' 分 · '+days7+' 天有阅读 · 本月累计 '+total+' 分')
     :('全年 12 个月分钟趋势 · 合计 '+total+' 分 · '+rdDays+' 天有阅读'))+estNote;
-  // 画布：先画基线；总分钟为 0（含清空数据后）不画任何柱子
-  const cv=$('rpCanvas'),ctx=cv.getContext('2d');
-  ctx.clearRect(0,0,cv.width,cv.height);
-  ctx.imageSmoothingEnabled=false;
-  ctx.fillStyle=PAL['0'];
-  ctx.fillRect(0,102,300,2);
+  // 画布：按设备像素比绘制，柱子上方标数字；总分钟为 0（含清空数据后）不画柱子
   const maxV=vals.reduce(function(a,b){return Math.max(a,+b||0)},0);
-  if(maxV>0){
-    const mx=Math.max(month?80:60,maxV);
-    vals.forEach(function(v0,i){
-      const v=+v0||0;if(v<=0)return;
-      const h=Math.max(4,Math.round(v/mx*88)),y=100-h;
-      if(month){
-        ctx.fillStyle=v<40?PAL['3']:(v<60?PAL['2']:PAL['0']);
-        ctx.fillRect(4+i*9.5,y,6,h);
-      }else{
-        ctx.fillStyle=(i+1)===WORK_MONTH?PAL['0']:PAL['2'];
-        ctx.fillRect(10+i*24,y,16,h);
-      }
-    });
-  }
-  ctx.fillStyle=PAL['0'];ctx.font='8px PStart';ctx.textBaseline='top';
-  if(month){ctx.fillText('1',4,104);ctx.fillText('15',136,104);ctx.fillText('31',282,104)}
-  else{for(let i=0;i<12;i++){const x=10+i*24;ctx.fillText(String(i+1),x+6-(i>8?2:0),104)}}
+  drawRpChart(month,vals,d7);
   const emp=$('rpEmpty');
   emp.hidden=maxV>0;
   /* 本月有估算分钟但拿不到每日明细（统计接口不可用）：不写「暂无数据」，说明每日明细待校准 */
-  emp.textContent=month?(total>0?'每日明细待阅读统计接口校准 · 本月累计 '+total+' 分钟为估算值':'暂无本月阅读数据'):'暂无年度阅读数据';
+  emp.textContent=month?(total>0?'最近 7 天没有每日明细 · 本月累计 '+total+' 分钟为估算值':'最近 7 天暂无阅读数据'):'暂无年度阅读数据';
   // 统计卡片：与图表同一份真实数据
   const st=$('rpStats');st.innerHTML='';
   const doneC=BOOKS.filter(function(b){return b.st==='done'}).length;
@@ -5492,6 +5710,26 @@ function setRecTab(k){
 }
 function bind(){
   $('feedBtn').onclick=function(e){doFeed(e)};
+  /* 投喂粮种选择 */
+  $('grainRow').onclick=function(){openGrainChooser()};
+  $('grainCancel').onclick=function(){$('grainDlg').hidden=true};
+  /* 自定义封面弹窗 */
+  (function(){
+    const pick=$('covPick');
+    $('covClose').onclick=closeCoverEdit;
+    $('covCancel').onclick=closeCoverEdit;
+    $('covSave').onclick=saveCoverEdit;
+    pick.onclick=function(){const f=$('covFile');f.value='';f.click()};
+    $('covFile').onchange=function(){bpCoverFromFile(this.files&&this.files[0])};
+    $('covRemove').onclick=function(){covEdit.img='';covEdit.color=false;renderCoverDlg()};
+    $('covColor').onclick=function(){covEdit.color=!covEdit.color;renderCoverDlg()};
+    $('covReset').onclick=function(){
+      covEdit={img:'',color:false,bg:(covTarget.seed||0)%4,pat:(covTarget.seed||0)%4,motif:''};
+      renderCoverDlg();
+    };
+    const ov=$('covDlg');
+    ov.addEventListener('click',function(ev){if(ev.target===ov)closeCoverEdit()});
+  })();
   /* 未绑定时不再只弹提示：直接带到「我的」页的微读模块展开填写 */
   function ensureBoundThenSync(){
     const c=loadWereadCfg();
@@ -5696,7 +5934,8 @@ function snapshot(){
 sync:b.sync?{start:b.sync.start,last:b.sync.last,end:b.sync.end,endType:b.sync.endType}:undefined,
         /* 微读同步状态随快照保存：内部匹配键 / 每书同步状态 / 上次 readUpdateTime / 上次同步时间（重启后断点续传不丢） */
         wrk:b.wrKey||'',ss:b.syncState||'',lru:+b.lastReadUpdateTime||0,lsa:+b.lastSyncedAt||0,
-        wc:b.wrCat||'',wt:b.wrT?{s:+b.wrT.s||0,l:+b.wrT.l||0,f:+b.wrT.f||0}:null}; /* 微读分类与阅读时间戳（报告兜底用） */
+        wc:b.wrCat||'',wt:b.wrT?{s:+b.wrT.s||0,l:+b.wrT.l||0,f:+b.wrT.f||0}:null,
+        cov:b.cover||'',cvc:!!b.coverColor,ce:b.coverEdit||null}; /* 自定义封面：图片（已压缩）/ 是否保留彩色 / 像素封面样式 */ /* 微读分类与阅读时间戳（报告兜底用） */
     }),
     heat:HEAT.slice(),
     /* 真实月度明细随备份导出 */
@@ -5705,7 +5944,7 @@ sync:b.sync?{start:b.sync.start,last:b.sync.last,end:b.sync.end,endType:b.sync.e
       pet:{chosen:state.pet.chosen,unlocked:state.pet.unlocked.slice(),cur:state.pet.cur,feedCnt:state.pet.feedCnt||{}},
       petForm:state.petForm||{},petBranch:state.petBranch||{},petStage:state.petStage||{},
       petW:state.petW||{},petW4:state.petW4||{},avoidGrains:state.avoidGrains||{},titleShow:state.titleShow||{},
-      badgeAt:state.badgeAt||{},badgeShow:state.badgeShow||{},estOk:!!state.estOk,
+      badgeAt:state.badgeAt||{},badgeShow:state.badgeShow||{},estOk:!!state.estOk,feedGrain:state.feedGrain||'', /* 投喂粮种（auto = 自动匹配） */
       routeAt:state.routeAt||{},routeShow:state.routeShow||{},
       ui:{scan:document.querySelector('#swScan').classList.contains('on'),anim:document.querySelector('#swAnim').classList.contains('on')}
     }
@@ -5755,11 +5994,15 @@ function refreshTrainer(){
   if(di)di.textContent='已养 '+(state.pet.unlocked||[]).length+' 只 · 收集形态 '+petFormsCount()+' 种';
   if(state.view===4)safe('me',renderMeExtras);
 }
+let saveFailAt=0;
 function saveData(){
   try{
     checkBadges();
     localStorage.setItem(DATA_KEY,JSON.stringify(snapshot()));
-  }catch(e){}
+  }catch(e){ /* 多为超出本机存储上限（例如自定义封面太多）：提示而不是悄悄丢掉这次修改 */
+    console.error('[BookPet] 保存失败',e);
+    if(Date.now()-saveFailAt>6000){saveFailAt=Date.now();try{toast('本机存储空间不足 · 刚才的修改未能保存，可移除部分自定义封面后再试',3200)}catch(e2){}}
+  }
   if(typeof renderBadges==='function'&&document.getElementById('badgeWall'))renderBadges();
   if(typeof renderMeSync==='function')renderMeSync();
   if(typeof renderSyncPill==='function')renderSyncPill();
@@ -5779,7 +6022,10 @@ function applyFoodRecord(b,r){
     if(r.lru)b.lastReadUpdateTime=+r.lru||0;
     if(r.lsa)b.lastSyncedAt=+r.lsa||0;
     if(r.wc)b.wrCat=String(r.wc).slice(0,200); /* 微读分类 / 标签（配粮依据） */
-    if(r.wt&&typeof r.wt==='object')b.wrT={s:+r.wt.s||0,l:+r.wt.l||0,f:+r.wt.f||0}; /* 开始 / 最近阅读 / 读完时间戳 */
+    if(r.wt&&typeof r.wt==='object')b.wrT={s:+r.wt.s||0,l:+r.wt.l||0,f:+r.wt.f||0};
+    if(r.cov&&/^data:image\//.test(String(r.cov)))b.cover=String(r.cov); /* 自定义封面图片 */
+    if(r.cvc)b.coverColor=true;
+    if(r.ce&&typeof r.ce==='object')b.coverEdit={bg:Math.max(0,Math.min(3,+r.ce.bg||0)),pat:Math.max(0,Math.min(3,+r.ce.pat||0)),motif:grainObj(r.ce.motif)?String(r.ce.motif):null}; /* 开始 / 最近阅读 / 读完时间戳 */
     if(r.id&&!b.id)b.id=String(r.id).slice(0,64);
     if(r.loc)b.local=true; /* 手动添加的本地书 */
     if(r.sync&&typeof r.sync==='object'){ /* 本地书与微读书的阅读时间线都随快照保存 */
@@ -5899,6 +6145,7 @@ function applySnapshot(d){
       state.routeAt=(s.routeAt&&typeof s.routeAt==='object')?JSON.parse(JSON.stringify(s.routeAt)):{};
       state.routeShow=(s.routeShow&&typeof s.routeShow==='object')?JSON.parse(JSON.stringify(s.routeShow)):{};
       state.estOk=!!s.estOk; /* 书籍时长兜底开关：随备份带走，清空阅读记录后为 false */
+      state.feedGrain=(s.feedGrain===GRAIN_AUTO||grainObj(s.feedGrain))?String(s.feedGrain):GRAIN_AUTO; /* 投喂粮种 */
     }
     return true;
   }catch(e){return false}
@@ -6094,6 +6341,132 @@ function openFeedChooser(cb){
   $('feedDlg').hidden=false;
 }
 
+/* ============ 自定义封面（上传图片 / 调整像素封面样式） ============
+   显示优先级：自定义图片（b.cover）→ 微读封面（b.img）→ 像素封面（coverCanvas）。
+   像素封面的底色 / 底纹 / 主图可改（b.coverEdit）；图片会裁成 3:4 压缩后存进本机快照。 */
+let covTarget=null,covEdit=null;
+function bpCoverInto(box,b,W,H){
+  W=W||156;H=H||208;
+  if(b.cover){
+    const im=document.createElement('img');im.className='cimg'+(b.coverColor?' keep':' gimg');im.src=b.cover;im.alt=b.t+' 自定义封面';
+    im.onerror=function(){im.replaceWith(coverCanvas(b,W,H))};
+    box.appendChild(im);return;
+  }
+  if(b.img){
+    const im=document.createElement('img');im.className='gimg';im.src=b.img;im.alt=b.t+' 封面';
+    im.onerror=function(){im.replaceWith(coverCanvas(b,W,H))};
+    box.appendChild(im);return;
+  }
+  box.appendChild(coverCanvas(b,W,H));
+}
+function bpCoverBtn(box,b){
+  const cb=document.createElement('button');cb.type='button';cb.className='ccov';cb.textContent='封面';
+  cb.title='自定义封面：上传图片或调整像素封面样式';
+  cb.onclick=function(ev){ev.stopPropagation();openCoverEdit(b)};
+  box.appendChild(cb);
+}
+function openCoverEdit(b){
+  covTarget=b;
+  const ce=b.coverEdit||{};
+  covEdit={img:b.cover||'',color:!!b.coverColor,bg:(ce.bg!=null?ce.bg:(b.seed||0)%4),pat:(ce.pat!=null?ce.pat:(b.seed||0)%4),motif:ce.motif||''};
+  $('covBook').textContent='《'+b.t+'》';
+  renderCoverDlg();
+  $('covDlg').hidden=false;
+  const sc=$('covScroll');if(sc)sc.scrollTop=0;
+}
+function closeCoverEdit(){$('covDlg').hidden=true;covTarget=null;covEdit=null}
+function covTmp(){return Object.assign({},covTarget,{coverEdit:{bg:covEdit.bg,pat:covEdit.pat,motif:covEdit.motif||null}})}
+function renderCoverDlg(){
+  if(!covTarget||!covEdit)return;
+  const pv=$('covPrev');pv.innerHTML='';
+  if(covEdit.img){
+    const im=document.createElement('img');im.src=covEdit.img;im.className=covEdit.color?'keep':'gimg';im.alt='封面预览';pv.appendChild(im);
+  }else pv.appendChild(coverCanvas(covTmp(),120,160));
+  /* 底色：当前主题色板下的 4 种封面底色 */
+  const bgBox=$('covBgs');bgBox.innerHTML='';
+  bpCoverPal().bgs.forEach(function(c,i){
+    const o=document.createElement('button');o.type='button';o.className='copt swatch'+(covEdit.bg===i?' on':'');o.style.background=c;o.title='底色 '+(i+1);
+    o.onclick=function(){covEdit.bg=i;renderCoverDlg()};
+    bgBox.appendChild(o);
+  });
+  /* 底纹 */
+  const pBox=$('covPats');pBox.innerHTML='';
+  ['点阵','竖纹','横纹','噪点'].forEach(function(nm,i){
+    const o=document.createElement('button');o.type='button';o.className='copt wide'+(covEdit.pat===i?' on':'');o.textContent=nm;
+    o.onclick=function(){covEdit.pat=i;renderCoverDlg()};
+    pBox.appendChild(o);
+  });
+  /* 主图：随配粮，或指定一种标准粮的粮粒 */
+  const mBox=$('covMotifs');mBox.innerHTML='';
+  const auto=document.createElement('button');auto.type='button';auto.className='copt wide'+(covEdit.motif?'':' on');auto.textContent='随配粮';
+  auto.onclick=function(){covEdit.motif='';renderCoverDlg()};
+  mBox.appendChild(auto);
+  STYLE_DB.forEach(function(g){
+    const on=covEdit.motif===g.id;
+    const o=document.createElement('button');o.type='button';o.className='copt'+(on?' on':'');o.title=g.name;
+    o.appendChild(sprCanvas(SHP[g.shape]||SHP.crumbs,2,on?PL:PAL));
+    o.onclick=function(){covEdit.motif=g.id;renderCoverDlg()};
+    mBox.appendChild(o);
+  });
+  $('covRemove').hidden=!covEdit.img;
+  const sw=$('covColor');sw.classList.toggle('on',covEdit.color);sw.disabled=!covEdit.img;
+}
+/* 上传：居中裁成 3:4，缩到 234×312 后压缩存本机（单张控制在约 100KB 内） */
+function bpCoverFromFile(file){
+  try{
+    if(!file)return;
+    if(!/^image\//.test(file.type||'')){toast('请选择图片文件');return}
+    const fr=new FileReader();
+    fr.onload=function(){
+      const im=new Image();
+      im.onload=function(){
+        try{
+          const W=234,H=312,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+          const ctx=cv.getContext('2d');
+          ctx.fillStyle=bpCoverPal().bgs[0];ctx.fillRect(0,0,W,H);
+          const s=Math.max(W/im.width,H/im.height),dw=im.width*s,dh=im.height*s;
+          ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+          ctx.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);
+          let url=cv.toDataURL('image/jpeg',.82);
+          if(url.length>100000)url=cv.toDataURL('image/jpeg',.55);
+          if(url.length>150000){toast('这张图片太大，请换一张或裁小后再试');return}
+          covEdit.img=url;
+          renderCoverDlg();
+        }catch(e){toast('图片处理失败，请换一张试试')}
+      };
+      im.onerror=function(){toast('图片读取失败，请换一张试试')};
+      im.src=String(fr.result);
+    };
+    fr.onerror=function(){toast('图片读取失败，请换一张试试')};
+    fr.readAsDataURL(file);
+  }catch(e){toast('图片读取失败，请换一张试试')}
+}
+function saveCoverEdit(){
+  if(!covTarget||!covEdit)return;
+  const b=covTarget,prev={cover:b.cover||'',color:!!b.coverColor,edit:b.coverEdit||null};
+  if(covEdit.img){b.cover=covEdit.img;b.coverColor=!!covEdit.color}
+  else{delete b.cover;delete b.coverColor}
+  b.coverEdit={bg:covEdit.bg,pat:covEdit.pat,motif:covEdit.motif||null};
+  saveData();
+  /* 确认确实写进了本机：封面图片较大时可能超出本机存储上限，这时退回原来的封面并提示 */
+  let ok=false;
+  try{
+    const d=JSON.parse(localStorage.getItem(DATA_KEY)||'null');
+    ok=!!(d&&Array.isArray(d.books)&&d.books.some(function(x){return x.id===b.id&&(x.cov||'')===(b.cover||'')}));
+  }catch(e){}
+  if(!ok){
+    if(prev.cover){b.cover=prev.cover;b.coverColor=prev.color}else{delete b.cover;delete b.coverColor}
+    b.coverEdit=prev.edit;
+    saveData();
+    toast('封面图片太大，本机存储空间不足，未能保存');
+    return;
+  }
+  closeCoverEdit();
+  renderShelfBody();
+  if(dBook===b)renderDetail();
+  safe('report',renderReport);
+  toast('封面已更新');
+}
 /* ============ 书卡快捷编辑（书名/作者） ============ */
 let editTarget=null;
 function openCardEdit(b){
@@ -7022,7 +7395,7 @@ function syncRestoredUI(){
 }
 function safe(label,fn){try{fn()}catch(e){console.error('[BookPet] '+label+' 渲染/执行失败：',e)}}
 /* ============ App 内热更新（OTA HTML · 不丢 localStorage）============ */
-const BP_APP_VER=(function(){const m=document.querySelector('meta[name="bp-version"]');return m?m.getAttribute('content'):'1.4.5'})();
+const BP_APP_VER=(function(){const m=document.querySelector('meta[name="bp-version"]');return m?m.getAttribute('content'):'1.4.6'})();
 function hotBase(){try{return (localStorage.getItem('bpHotBase')||'').trim()}catch(e){return ''}}
 function cvVer(a,b){a=String(a).split('.');b=String(b).split('.');for(let i=0;i<Math.max(a.length,b.length);i++){const x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
 function hotRenderUI(){
@@ -7127,6 +7500,7 @@ function boot(){
   });
   safe('persona',updatePersonaUI);
   safe('pill',renderSyncPill);
+  safe('grain',renderGrainRow); /* 投喂粮种行：按已保存的选择显示 */
   safe('icon',bpInstallIcon); /* favicon / PWA / 主屏幕图标 */
   safe('fx',function(){fxPal();fxTrackInit()});
   const td0=$('todayDate');if(td0)td0.textContent=(new Date().getMonth()+1)+'月'+new Date().getDate()+'日 周'+'日一二三四五六'[new Date().getDay()];
@@ -7147,6 +7521,7 @@ if(document.fonts&&document.fonts.ready){
 }
 window.addEventListener('resize',function(){
   if(state.view===1){buildTrack();}
+  if(state.view===3)safe('report',renderReport); /* 报告图表随屏幕宽度重绘 */
 });
 
 </script>
