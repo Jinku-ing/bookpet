@@ -1,6 +1,6 @@
 {
   "name": "bookpet-app",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "private": true,
   "description": "BookPet 像素书宠 · 阅读记录 App（Capacitor 打包 Android APK，支持应用内热更新 HTML）",
   "scripts": {
