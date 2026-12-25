@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="bp-version" content="1.4.4">
+<meta name="bp-version" content="1.4.5">
 <meta name="theme-color" content="#d9d4c6">
 <title>像素书宠 BookPet · 我的书宠</title>
 <!--BOOKPET_HOT_OK-->
@@ -41,6 +41,7 @@
   --shadow:#1c1914;
   --dot:#b3ac9c;
   --onink:#b7b0a0;
+  --mask:rgba(28,25,20,.62); /* 弹窗 / 抽屉遮罩：随主题（深色主题为黑色半透明）*/
   --acc:#9a9284;--acc2:#c9c2b0;--accd:#6e675b; /* 主题色（默认主题取灰棕中间色）*/
   /* 中文字族：像素字体只负责拉丁/数字，中文一律走系统无衬线（清晰不变形） */
   --cjk:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif;
@@ -49,8 +50,7 @@
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{
-  background:#292520;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23383329'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23383329'/%3E%3Crect x='5' y='1' width='1' height='1' fill='%23383329'/%3E%3C/svg%3E");
+  background:var(--bg2);
   font-family:'FPixel',var(--cjk);
   color:var(--ink);
   font-size:14px;
@@ -63,8 +63,8 @@ button:focus-visible{outline:2px dashed var(--ink);outline-offset:2px}
 .fnum{font-family:'PStart','FPixel',var(--cjk);letter-spacing:0}
 
 /* ============ 抖动纹理（点阵，非渐变） ============ */
-.d75{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' fill='%231c1914'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%231c1914'/%3E%3Crect x='1' width='1' height='1' fill='%231c1914'/%3E%3Crect y='1' width='1' height='1' fill='%231c1914' fill-opacity='0.55'/%3E%3C/svg%3E");background-size:2px 2px}
-.rule{flex:1;height:3px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='3'%3E%3Crect x='0' y='0' width='2' height='2' fill='%238d8577'/%3E%3C/svg%3E");background-size:6px 3px;background-repeat:repeat-x}
+.d75{background-image:--tex-d75;background-size:2px 2px}
+.rule{flex:1;height:3px;background-image:--tex-rule;background-size:6px 3px;background-repeat:repeat-x}
 .scan{position:absolute;inset:0;pointer-events:none;z-index:60;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='3'%3E%3Crect y='2' width='1' height='1' fill='%23000' fill-opacity='0.05'/%3E%3C/svg%3E");background-size:1px 3px}
 
 /* ============ 阶梯圆角系统 ============ */
@@ -135,14 +135,14 @@ button:focus-visible{outline:2px dashed var(--ink);outline-offset:2px}
 .mstat .n{font-size:16px}
 .mstat .l{font-size:14px;color:var(--g2)}
 .mstat canvas{margin-top:4px}
-.today-sep{height:3px;margin:12px -12px 10px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='3'%3E%3Crect width='3' height='3' fill='%23c5bfb0'/%3E%3C/svg%3E");background-size:6px 3px}
+.today-sep{height:3px;margin:12px -12px 10px;background-image:--tex-sep;background-size:6px 3px}
 .fb-head{display:flex;justify-content:space-between;align-items:baseline}
 .fb-head .t{font-size:14px;letter-spacing:1px}
 .fb-head .goal{font-family:'PStart',var(--cjk);font-size:10px;color:var(--g)}
 .track{position:relative;height:32px;margin-top:8px;border:2px solid var(--ink);background:var(--paper2);overflow:hidden}
 .track .pellets{position:absolute;inset:0;display:flex;align-items:center;padding-left:36px}
 .pl{width:6px;height:6px;background:var(--ink);margin-right:4px;flex:none}
-.pl.d{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' fill='%23f3efe4'/%3E%3C/svg%3E");background-size:2px 2px}
+.pl.d{background-image:--tex-pld;background-size:2px 2px}
 .pl.eaten{width:3px;height:3px;background:var(--g);margin-right:7px}
 .eater{position:absolute;top:-1px;left:0;transition:left .3s steps(5)}
 .fb-foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;gap:8px}
@@ -228,8 +228,8 @@ button:focus-visible{outline:2px dashed var(--ink);outline-offset:2px}
 .cal-week span{text-align:center;font-size:14px;color:var(--g2)}
 #calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .cal-cell{width:100%;aspect-ratio:1;display:grid;place-items:center;background:var(--paper2)}
-.cal-cell.lv0{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='1' height='1' fill='%239d9585'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%239d9585'/%3E%3C/svg%3E");background-size:4px 4px}
-.cal-cell.lv3{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' fill='%231c1914'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%231c1914'/%3E%3C/svg%3E");background-size:2px 2px}
+.cal-cell.lv0{background-image:--tex-cal0;background-size:4px 4px}
+.cal-cell.lv3{background-image:--tex-cal3;background-size:2px 2px}
 .cal-cap{display:flex;justify-content:space-between;font-size:14px;color:var(--g2);margin-top:8px}
 .cal-cap .lg{display:flex;gap:4px;align-items:center}
 .cal-cap .lg i{width:7px;height:7px;display:block}
@@ -269,7 +269,7 @@ button:focus-visible{outline:2px dashed var(--ink);outline-offset:2px}
 .tag{border:2px solid var(--ink);padding:3px 8px;font-size:14px;letter-spacing:.5px;background-color:var(--paper2);--behind:var(--paper)}
 .tag:nth-child(odd){transform:translateY(2px)}
 .tag.solid{background:var(--ink);color:var(--paper)}
-.tag.d75{color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' fill='%231c1914'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%231c1914'/%3E%3Crect x='1' width='1' height='1' fill='%231c1914'/%3E%3Crect y='1' width='1' height='1' fill='%231c1914' fill-opacity='0.55'/%3E%3C/svg%3E");background-size:2px 2px}
+.tag.d75{color:var(--paper);background-image:--tex-d75;background-size:2px 2px}
 .tag.d25{color:var(--ink2)}
 .tag.ghost{color:var(--g2);border-color:var(--g2)}
 .ai-say{display:flex;gap:8px;margin-top:2px;align-items:flex-start}
@@ -289,7 +289,7 @@ button:focus-visible{outline:2px dashed var(--ink);outline-offset:2px}
 .rp-toggle{display:flex;gap:8px;margin-top:11px}
 .rp-toggle button{flex:1;border:2px solid var(--ink);background:var(--paper2);padding:6px 0;font-size:14px;letter-spacing:2px;--behind:var(--paper)}
 .rp-toggle button.on{background:var(--ink);color:var(--paper)}
-.rp-sep{height:3px;margin:11px -12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='3'%3E%3Crect width='3' height='3' fill='%23c5bfb0'/%3E%3C/svg%3E");background-size:6px 3px}
+.rp-sep{height:3px;margin:11px -12px;background-image:--tex-sep;background-size:6px 3px}
 .rp-viz{border:2px solid var(--ink);background:var(--paper2);padding:9px;--behind:var(--paper)}
 .rp-viz canvas{width:100%;height:auto}
 .rp-viz-cap{font-size:14px;color:var(--g2);margin-top:6px}
@@ -425,7 +425,7 @@ textarea.rv:focus-visible{outline:2px dashed var(--ink);outline-offset:2px}
 .fiverow:last-child{border-bottom:none}
 .fl{width:64px;font-size:14px;color:var(--ink2);flex:none}
 .cells{display:flex;gap:3px;flex:1}
-.cell{width:11px;height:14px;border:2px solid #b3ac9c;background:transparent}
+.cell{width:11px;height:14px;border:2px solid var(--dot);background:transparent}
 .cell.on{border-color:var(--ink);background:var(--ink)}
 .fv{font-family:'PStart',var(--cjk);font-size:9px;color:var(--g2);flex:none}
 .cmprow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:2px dotted var(--dot)}
@@ -502,13 +502,13 @@ textarea.rv:focus-visible{outline:2px dashed var(--ink);outline-offset:2px}
 
 /* ============ 配色主题（8 款 · 切换全局 CSS 变量） ============ */
 /* 7 个新主题：每种由 4 个基准色推导出整套界面变量（浅色：c1 纸面高光 / c2 页面底色 / c3 主题色 / c4 墨色；深色：c1 页面底色 / c2 卡片 / c3 主题色 / c4 浅色文字）*/
-body[data-theme=sea]{--bg:#D6EBF7;--bg2:#c4d9e6;--paper:#e4f2fa;--paper2:#F2F8FC;--ink:#1D3A52;--ink2:#425d73;--g:#4f6a7e;--g2:#4e6a7e;--shadow:#1D3A52;--dot:#aac1cf;--onink:#96a6b3;--acc:#4A90C2;--acc2:#91bcda;--accd:#396f97}
-body[data-theme=deep]{--bg:#0D1B2A;--bg2:#1a2a38;--paper:#1B3045;--paper2:#2c4357;--ink:#CAF0F8;--ink2:#b2d5df;--g:#8babb8;--g2:#a7cad4;--shadow:#000000;--dot:#455e70;--onink:#374a57;--acc:#48CAE4;--acc2:#76d7eb;--accd:#30849a}
-body[data-theme=sky]{--bg:#DCEBFF;--bg2:#cadaef;--paper:#eaf3ff;--paper2:#F7FBFF;--ink:#2C3E5C;--ink2:#4f617d;--g:#596985;--g2:#586984;--shadow:#2C3E5C;--dot:#b2c1d8;--onink:#a4aebc;--acc:#6BA4E8;--acc2:#a6c9f2;--accd:#537db3}
-body[data-theme=dusk]{--bg:#141826;--bg2:#232735;--paper:#242B42;--paper2:#383e55;--ink:#E8EEFF;--ink2:#cdd3e5;--g:#a1a8bb;--g2:#c1c7d9;--shadow:#000000;--dot:#535a6f;--onink:#434756;--acc:#8AB4F8;--acc2:#abc8fa;--accd:#5b76a4}
-body[data-theme=forest]{--bg:#D5E6CD;--bg2:#c3d5bc;--paper:#e3eede;--paper2:#F1F6EE;--ink:#243826;--ink2:#475b47;--g:#546754;--g2:#546752;--shadow:#243826;--dot:#abbca5;--onink:#95a094;--acc:#4F7755;--acc2:#93ac95;--accd:#3f5f43}
-body[data-theme=firefly]{--bg:#101A14;--bg2:#1f2922;--paper:#1E3024;--paper2:#324336;--ink:#E4F0DC;--ink2:#c8d5c2;--g:#9dab9a;--g2:#bccab7;--shadow:#000000;--dot:#4e5e50;--onink:#3f4940;--acc:#A7C957;--acc2:#bcd786;--accd:#6b833c}
-body[data-theme=dream]{--bg:#E3D7FF;--bg2:#d2c6ef;--paper:#ede5ff;--paper2:#F7F3FF;--ink:#3C2F5C;--ink2:#5d517d;--g:#675a85;--g2:#655984;--shadow:#3C2F5C;--dot:#bbafd8;--onink:#a79fb9;--acc:#8E7CC3;--acc2:#baaedc;--accd:#6f5f9c}
+body[data-theme=sea]{--mask:rgba(29,58,82,.62);--bg:#D6EBF7;--bg2:#c4d9e6;--paper:#e4f2fa;--paper2:#F2F8FC;--ink:#1D3A52;--ink2:#425d73;--g:#4f6a7e;--g2:#4e6a7e;--shadow:#1D3A52;--dot:#aac1cf;--onink:#96a6b3;--acc:#4A90C2;--acc2:#91bcda;--accd:#396f97}
+body[data-theme=deep]{--mask:rgba(0,0,0,.62);--bg:#0D1B2A;--bg2:#1a2a38;--paper:#1B3045;--paper2:#2c4357;--ink:#CAF0F8;--ink2:#b2d5df;--g:#8babb8;--g2:#a7cad4;--shadow:#000000;--dot:#455e70;--onink:#374a57;--acc:#48CAE4;--acc2:#76d7eb;--accd:#30849a}
+body[data-theme=sky]{--mask:rgba(44,62,92,.62);--bg:#DCEBFF;--bg2:#cadaef;--paper:#eaf3ff;--paper2:#F7FBFF;--ink:#2C3E5C;--ink2:#4f617d;--g:#596985;--g2:#586984;--shadow:#2C3E5C;--dot:#b2c1d8;--onink:#a4aebc;--acc:#6BA4E8;--acc2:#a6c9f2;--accd:#537db3}
+body[data-theme=dusk]{--mask:rgba(0,0,0,.62);--bg:#141826;--bg2:#232735;--paper:#242B42;--paper2:#383e55;--ink:#E8EEFF;--ink2:#cdd3e5;--g:#a1a8bb;--g2:#c1c7d9;--shadow:#000000;--dot:#535a6f;--onink:#434756;--acc:#8AB4F8;--acc2:#abc8fa;--accd:#5b76a4}
+body[data-theme=forest]{--mask:rgba(36,56,38,.62);--bg:#D5E6CD;--bg2:#c3d5bc;--paper:#e3eede;--paper2:#F1F6EE;--ink:#243826;--ink2:#475b47;--g:#546754;--g2:#546752;--shadow:#243826;--dot:#abbca5;--onink:#95a094;--acc:#4F7755;--acc2:#93ac95;--accd:#3f5f43}
+body[data-theme=firefly]{--mask:rgba(0,0,0,.62);--bg:#101A14;--bg2:#1f2922;--paper:#1E3024;--paper2:#324336;--ink:#E4F0DC;--ink2:#c8d5c2;--g:#9dab9a;--g2:#bccab7;--shadow:#000000;--dot:#4e5e50;--onink:#3f4940;--acc:#A7C957;--acc2:#bcd786;--accd:#6b833c}
+body[data-theme=dream]{--mask:rgba(60,47,92,.62);--bg:#E3D7FF;--bg2:#d2c6ef;--paper:#ede5ff;--paper2:#F7F3FF;--ink:#3C2F5C;--ink2:#5d517d;--g:#675a85;--g2:#655984;--shadow:#3C2F5C;--dot:#bbafd8;--onink:#a79fb9;--acc:#8E7CC3;--acc2:#baaedc;--accd:#6f5f9c}
 
 /* 主题选择入口行 */
 .mini-sw{display:inline-flex;width:34px;height:14px;border:2px solid var(--ink);flex:none}
@@ -518,7 +518,7 @@ body[data-theme=dream]{--bg:#E3D7FF;--bg2:#d2c6ef;--paper:#ede5ff;--paper2:#F7F3
 
 /* 配色弹层：屏幕内全屏遮罩 + 底部抽屉（不盖底部导航） */
 body.topen .dock{position:relative;z-index:80}
-.tmask{position:absolute;inset:0;background:rgba(28,25,20,.58);z-index:78}
+.tmask{position:absolute;inset:0;background:var(--mask);z-index:78}
 .tsheet{position:absolute;left:10px;right:10px;bottom:84px;z-index:79;max-height:calc(100% - 96px);display:flex;flex-direction:column;padding:0 0 6px;animation:pop .25s steps(3) both}
 .thead{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--ink);background:var(--bg2);padding:10px 12px;--behind:var(--bg);flex:none}
 .thead .tt{flex:1;min-width:0}
@@ -650,7 +650,7 @@ body.no-anim *{animation:none!important;transition:none!important}
 /* ============ Toast / 同步遮罩 ============ */
 .toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,0);background:var(--ink);color:var(--paper);padding:9px 14px;font-size:14px;letter-spacing:1px;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s steps(2);max-width:88vw;text-align:center}
 .toast.show{opacity:1}
-.sync-ov{position:fixed;inset:0;background:rgba(28,25,20,.62);z-index:100;display:none;place-items:center}
+.sync-ov{position:fixed;inset:0;background:var(--mask);z-index:100;display:none;place-items:center}
 .sync-ov.show{display:grid}
 .sync-panel{width:250px;background:var(--paper);padding:16px 14px;text-align:center}
 .sync-panel .bar{height:14px;border:2px solid var(--ink);background:var(--paper2);margin-top:10px;position:relative;overflow:hidden}
@@ -658,7 +658,7 @@ body.no-anim *{animation:none!important;transition:none!important}
 .sync-panel p{font-size:14px;letter-spacing:1px;margin-top:9px;color:var(--ink2)}
 
 /* ============ 确认弹窗 / 表单输入 / 微读绑定 ============ */
-.cfirm{position:fixed;inset:0;z-index:95;background:rgba(28,25,20,.62);display:flex;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+.cfirm{position:fixed;inset:0;z-index:95;background:var(--mask);display:flex;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
 .cfirm>.cbox{margin:auto;flex:none} /* margin:auto 居中：内容超高时自动顶对齐，避免上半截被裁 */
 .cbox{width:min(320px,88vw);padding:16px 14px;background:var(--paper);--behind:var(--bg)}
 .cmsg{font-size:14px;line-height:1.7;color:var(--ink)}
@@ -687,10 +687,8 @@ body.no-anim *{animation:none!important;transition:none!important}
 .spec.lock .trow{color:var(--g);border-color:var(--g)}
 .profile .pnm span:nth-child(3){color:var(--ink2)}
 .bdg .bat{font-family:'PStart',var(--cjk);font-size:7px;color:var(--g2);letter-spacing:0}
-.bdg .bswap{border:1px solid var(--g2);background:var(--paper);color:var(--g2);cursor:pointer;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
-.bdg .bswap:active{transform:translate(1px,1px)}
 .bdg{cursor:pointer}
-/* 成就墙统一排版：8 格等宽等高（4 列 × 2 行）· 图标区 22px · 名称最多两行 · 状态单行 · 底部按钮同线 */
+/* 成就墙统一排版：8 格等宽等高（4 列 × 2 行）· 图标区 22px · 「路线名·阶段名」最多两行 · 状态单行 */
 .bwall{grid-auto-rows:1fr}
 .bdg{padding:5px 3px;gap:3px}
 .bdg .ic{height:22px;min-width:22px;flex:none;display:grid;place-items:center;position:relative}
@@ -698,8 +696,7 @@ body.no-anim *{animation:none!important;transition:none!important}
 .bdg .ic canvas+canvas{position:absolute;right:-3px;bottom:-3px}
 .bdg .bn{height:2.6em;min-height:2.6em;max-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.3;text-align:center;font-family:var(--cjk);width:100%}
 .bdg .bp{width:100%;height:15px;line-height:15px;font-size:11px;font-family:var(--cjk);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
-.bdg .bswap{margin-top:auto;font-family:var(--cjk);font-size:11px;line-height:1.4;padding:2px;height:auto;box-sizing:border-box;display:block;white-space:nowrap}
-@media (max-width:349px){.bdg .bp,.bdg .bswap{font-size:10px}}
+@media (max-width:349px){.bdg .bp{font-size:10px}}
 /* 阶梯像素角收进格内（不再向卡片外偏移 2px · 防止第 4 列横向溢出） */
 .bwall .pn-tl{top:0;left:0}.bwall .pn-tr{top:0;right:0}.bwall .pn-bl{bottom:0;left:0}.bwall .pn-br{bottom:0;right:0}
 .profile .pnm span{display:block}
@@ -829,6 +826,42 @@ canvas{max-width:100%}
 .pfx-f.fx-pop{animation:fxpop .27s steps(1,end) both}
 .trackfx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .pav .bp-avatar{display:block}
+
+/* ============ 1.4.5 追加：搜索框 / 成就墙 / 年度书单分页 / 设为展示高亮 ============ */
+/* 书架搜索框：像素放大镜 + 输入框 + 一键清空 */
+.sbox{flex:1 1 150px;min-width:0;display:flex;align-items:center;gap:4px;padding:2px 3px 2px 7px;--behind:var(--paper)}
+.sbox .sic{flex:none;line-height:0;display:grid;place-items:center}
+.sbox .sein{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-family:inherit;font-size:16px;line-height:1.4;padding:4px 2px;outline:none;-webkit-appearance:none;appearance:none;border-radius:0}
+.sbox .sein::placeholder{color:var(--g);opacity:1}
+.sbox .sein::-webkit-search-cancel-button,.sbox .sein::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.sbox:focus-within{outline:2px dashed var(--ink);outline-offset:2px}
+.sbox .sclear{flex:none;width:26px;height:26px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-size:16px;line-height:1;padding:0;display:grid;place-items:center;--behind:var(--paper)}
+.sb-hint{flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}
+/* 阅读之最：标签不换行，长书名在右侧自动折行（不再把标签挤成竖排） */
+.bestrow .bk{flex:none;white-space:nowrap}
+.bestrow .bv{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.sb-hint.hit{color:var(--ink2)}
+/* 成就墙格子：第一行「路线名·阶段名」两行内截断，第二行状态（已解锁·第 N 阶 / 🔒 未解锁）；整格可点 */
+.bdg{gap:2px;justify-content:flex-start}
+.bdg .bn{font-size:clamp(12px,3.3vw,14px);line-height:1.3;height:2.6em;min-height:2.6em;max-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-align:center;color:var(--ink);width:100%;margin-top:1px}
+.bdg.lock .bn{color:var(--g)}
+.bdg .bp{display:flex;align-items:center;justify-content:center;gap:3px;font-size:clamp(11px,2.9vw,12px);line-height:15px;height:15px;max-height:15px;color:var(--ink2);margin-top:auto}
+.bdg .bp.no{color:var(--g2)}
+.bdg .bp .lk{display:inline-grid;place-items:center;line-height:0;flex:none}
+.bdg.lock canvas{opacity:1}
+.bdg:active{transform:translate(1px,1px)}
+/* 年度 / 本月书单：每页 8 本（2 列 × 4 行）紧凑卡片，长书名两行内换行或省略 */
+.blist{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.brow{flex-direction:column;align-items:flex-start;gap:4px;padding:6px;min-width:0;overflow:hidden}
+.brow .bic{line-height:0;min-height:16px;display:grid;place-items:center}
+.brow .btx{flex:none;width:100%;min-width:0;font-size:14px;line-height:1.35}
+.brow .btx b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:14px;line-height:1.35;max-height:2.7em}
+.brow .btx i{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.brow .btx .bmin{color:var(--ink)}
+/* 路线弹窗：刚设为展示的阶段闪两下 */
+@keyframes bpflash{0%,49%{box-shadow:4px 4px 0 var(--shadow),inset 0 0 0 3px var(--acc)}50%,100%{box-shadow:4px 4px 0 var(--shadow)}}
+.tier.just{animation:bpflash .5s steps(1) 3}
+.tier.cur{background:var(--paper2)}
 </style>
 </head>
 <body>
@@ -865,7 +898,12 @@ canvas{max-width:100%}
               </div>
               <div class="shelfbar" id="shelfBar">
                 <button class="btn addbook pxc p1" id="addBookBtn" type="button">+ 添加书籍</button>
-                <span class="sb-hint">手动录入 · 自动配粮</span>
+                <div class="sbox pxc p1" id="sbox">
+                  <span class="sic" id="searchIc" aria-hidden="true"></span>
+                  <input class="sein" id="shelfSearch" type="search" placeholder="搜索书名/作者" autocomplete="off" enterkeyhint="search" aria-label="搜索书名或作者">
+                  <button class="sclear" id="searchClear" type="button" title="清空搜索" aria-label="清空搜索" hidden>×</button>
+                </div>
+                <span class="sb-hint" id="sbHint">手动录入 · 自动配粮</span>
               </div>
               <div class="tabs" id="tabs"></div>
               <div class="pawbar" id="pawBar" hidden></div>
@@ -1161,6 +1199,7 @@ canvas{max-width:100%}
                   <div class="sl"><b>每页书本数</b><span>书架与爪印榜每页显示数量</span></div>
                   <div class="ctrl ppg" id="ppg">
                     <button class="day-chip pxc p1" data-pp="4" type="button">4本</button>
+                    <button class="day-chip pxc p1" data-pp="5" type="button">5本</button>
                     <button class="day-chip pxc p1" data-pp="6" type="button">6本</button>
                     <button class="day-chip pxc p1" data-pp="8" type="button">8本</button>
                     <button class="day-chip pxc p1" data-pp="10" type="button">10本</button>
@@ -1366,9 +1405,21 @@ canvas{max-width:100%}
 
 <script>
 /* ============ 像素精灵引擎 ============ */
+/* 像素色板：
+   PET0 / PL0 —— 原始米灰色阶（备份值）。三只书宠的本体固定使用 PETPAL（= PET0），任何主题都不改写本体配色；
+   PAL / PL / PAL_CART / SIL / GRY / LIT / DIM / DIM2 —— 图标、封面、图表用的色板，随主题重算（见 bpThemePal）：
+   浅色主题 ink 深、paper 浅 → 深色像素；深色主题 ink 亮、paper 暗 → 亮色像素。默认主题逐色还原原始值 */
+const PET0={'.':null,'0':'#1c1914','1':'#3a352e','2':'#6e675b','3':'#9a9284','4':'#c9c2b0','5':'#efe9d9'};
+const PL0 ={'0':'#efe9d9','1':'#d9d3c3','2':'#b7b0a0','3':'#8d8577','4':'#453f36','5':'#1c1914'};
+const CART0={'.':null,'0':'#1c1914','1':'#453f36','2':'#8d8577','3':'#b7b0a0','4':'#efe9d9','5':'#efe9d9'};
 const PAL = {'.':null,'0':'#1c1914','1':'#3a352e','2':'#6e675b','3':'#9a9284','4':'#c9c2b0','5':'#efe9d9'};
 const PL  = {'.':null,'0':'#efe9d9','1':'#d9d3c3','2':'#b7b0a0','3':'#8d8577','4':'#453f36','5':'#1c1914'};
 const PAL_CART={'.':null,'0':'#1c1914','1':'#453f36','2':'#8d8577','3':'#b7b0a0','4':'#efe9d9','5':'#efe9d9'};
+const PETPAL=PET0;
+/* 单色色板：GRY 灰阶（未解锁 / 占位）· LIT 亮色（深底爪印）· DIM / DIM2 点阵灰阶 */
+const GRY={'.':null,'0':'#9a9284'},LIT={'.':null,'0':'#efe9d9'},DIM={'.':null,'0':'#b3ac9c'},DIM2={'.':null,'0':'#7d7668'};
+/* 当前主题的 CSS 变量快照（画布代码用） */
+let TCOL={bg:'#d9d4c6',bg2:'#cfc9b9',paper:'#ebe6d8',paper2:'#f3efe4',ink:'#1c1914',ink2:'#453f36',g:'#8d8577',g2:'#6e675b',shadow:'#1c1914',dot:'#b3ac9c',onink:'#b7b0a0',acc:'#9a9284',acc2:'#c9c2b0',accd:'#6e675b'};
 
 function G(w,h){return {w,h,d:Array(w*h).fill('.')}}
 function put(g,x,y,c){x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<g.w&&y<g.h)g.d[y*g.w+x]=c}
@@ -1811,9 +1862,11 @@ function coverCanvas(b,W,H){
   const c=document.createElement('canvas');c.width=W;c.height=H;
   const ctx=c.getContext('2d');
   ctx.imageSmoothingEnabled=false;
-  const bgs=['#e9e4d6','#dcd6c6','#c8c2b2','#efe9db'];
+  /* 封面底色 / 网格 / 主体像素全部取自当前主题色板（bpCoverPal）：默认主题保持原始米灰，其他主题随 ink / bg / paper 变化 */
+  const CP=bpCoverPal();
+  const bgs=CP.bgs;
   ctx.fillStyle=bgs[b.seed%4];ctx.fillRect(0,0,W,H);
-  const ink='#1c1914',g1='#3a352e',g2='#6e675b',g3='#9a9284',g4='#c9c2b0';
+  const ink=CP.ink,g1=CP.g1,g2=CP.g2,g3=CP.g3,g4=CP.g4,hi=CP.hi;
   const gid=(b.food&&b.food.main)?b.food.main.id:'brick';
   const sd=b.seed;
   const rnd=function(n){return (sd*7+n*13)%n};
@@ -1839,12 +1892,12 @@ function coverCanvas(b,W,H){
     px(cx-1,0,2,16,g4);
     px(0,cy-1,16,2,g4);
     px(cx-1,cy-5,2,10,ink);px(cx-4,cy-1,10,2,ink);
-    px(cx-2,cy-2,4,4,ink);px(cx-1,cy-1,2,2,'#efe9db');
+    px(cx-2,cy-2,4,4,ink);px(cx-1,cy-1,2,2,hi);
     px(cx+5,cy-4,1,1,ink);px(cx-7,cy+3,1,1,ink);px(cx+4,cy+5,1,1,ink);
   }else if(gid==='ink'){
     /* 大独眼 + 触手 */
-    px(2,1,12,9,'0');px(3,2,10,7,'#efe9db');
-    px(5,4,6,4,ink);px(6,5,4,2,'#efe9db');px(7,5,2,2,'0');
+    px(2,1,12,9,'0');px(3,2,10,7,hi);
+    px(5,4,6,4,ink);px(6,5,4,2,hi);px(7,5,2,2,'0');
     px(1,10,3,5,'0');px(5,11,3,4,'0');px(9,10,3,5,'0');px(12,10,3,4,'0');
     px(2,13,2,2,g2);px(6,14,2,1,g2);px(10,13,2,2,g2);
   }else if(gid==='pop'){
@@ -1858,19 +1911,19 @@ function coverCanvas(b,W,H){
     px(1,3,5,4,ink);px(10,3,5,4,ink);
     px(1,2,5,1,ink);px(10,2,5,1,ink);
     px(2,7,12,4,ink);px(4,11,8,3,ink);px(6,14,4,1,ink);
-    px(3,4,3,2,'#efe9db');px(10,4,3,2,'#efe9db');
+    px(3,4,3,2,hi);px(10,4,3,2,hi);
     px(0,0,2,2,g3);px(14,1,2,2,g3);px(1,15,2,1,g3);
   }else if(gid==='bone'){
     /* 骨头 + 卷轴 */
     px(2,3,12,4,ink);px(1,2,3,6,ink);px(12,2,3,6,ink);
-    px(3,4,10,2,'#efe9db');px(2,3,2,4,'#efe9db');px(12,3,2,4,'#efe9db');
+    px(3,4,10,2,hi);px(2,3,2,4,hi);px(12,3,2,4,hi);
     px(4,10,9,1,ink);px(4,13,9,1,ink);
     px(4,11,9,2,g4);
     px(3,9,1,5,ink);px(13,9,1,5,ink);
   }else if(gid==='cloud'){
     /* 胡萝卜 + 云朵 */
     px(6,1,4,3,ink);px(5,3,2,2,ink);px(9,3,2,2,ink);
-    px(5,5,6,4,ink);px(5,6,6,3,'#efe9db');
+    px(5,5,6,4,ink);px(5,6,6,3,hi);
     px(5,9,6,3,ink);px(6,12,4,3,ink);px(7,15,2,1,ink);
     px(1,4,3,2,g3);px(13,4,3,2,g3);px(1,12,3,2,g3);
   }else if(gid==='loaf'){
@@ -1893,7 +1946,7 @@ function coverCanvas(b,W,H){
   }else if(gid==='pancake'){
     /* 墨滴 + 书页 */
     px(6,1,4,4,ink);px(4,4,8,3,ink);
-    px(3,6,10,6,ink);px(4,7,8,4,'#efe9db');
+    px(3,6,10,6,ink);px(4,7,8,4,hi);
     px(6,9,4,4,ink);px(7,11,2,3,ink);px(8,14,1,1,ink);
     px(1,13,4,1,g3);px(12,13,4,1,g3);
   }else{
@@ -1901,7 +1954,7 @@ function coverCanvas(b,W,H){
     for(let y=0;y<16;y++)for(let x=0;x<16;x++){
       if((x*7+y*5+sd*3)%5<2)px(x,y,1,1,(x+y)%4<2?ink:g2);
     }
-    px(3,3,10,10,'#efe9db');
+    px(3,3,10,10,hi);
     for(let y=4;y<12;y++)for(let x=4;x<12;x++){if((x+y+sd)%2===0)px(x,y,1,1,g2);}
   }
   /* 抖动分隔条 */
@@ -2687,6 +2740,13 @@ const KW_TABLE=[
   {kws:['严肃','现实','冷峻','纯文学','严肃文学','意识流'],g:'pancake'},
   {kws:['系统','重生','穿越','爽文'],g:'loaf'},
   {kws:['惊悚','灵异'],g:'ink'},
+  /* 微读分类 / 标签常见词（书名里没有关键词时靠它们认书风） */
+  {kws:['社会科学'],g:'bone'},
+  {kws:['武侠','仙侠'],g:'loaf'},
+  {kws:['科普','科技','科学'],g:'star'},
+  {kws:['传记','纪实'],g:'pancake'},
+  {kws:['经管','理财'],g:'bone'},
+  {kws:['绘本','童书'],g:'cloud'},
 ];
 const AUTHOR_TABLE=[
   {names:['刘慈欣','王晋康','何夕'],g:'star'},
@@ -2724,6 +2784,12 @@ function matchFood(b){
   push(kwGrain(title));
   if(auOk)AUTHOR_TABLE.forEach(function(a){if(a.names.indexOf(au)>=0)push(a.g)});
   if(b.intro)push(kwGrain(String(b.intro).slice(0,300)));
+  /* 微读分类 / 标签：先按关键词表匹配，再逐项匹配标准粮标签（如「科幻」= 星尘方糖、「悬疑」= 小鱼干） */
+  String(b.wrCat||'').split('|').forEach(function(c){
+    if(!c)return;
+    push(kwGrain(c));
+    STYLE_DB.forEach(function(s){if(s.tags.indexOf(c)>=0)push(s.id)});
+  });
   (b.tags||[]).forEach(function(t){
     const m=kwGrain(t);
     if(m)push(m);
@@ -2747,7 +2813,7 @@ function defaultFood(){
 }
 function foodFull(b){
   const f=b.food;
-  if(!f)return'';
+  if(!f)return'杂粮碎'; /* 没有配粮对象（异常数据）按无法归类处理，不留空 */
   if(f.mode==='unknown')return'杂粮碎';
   if(f.parts&&f.parts.length>1){
     return f.parts.map(function(p){
@@ -2759,7 +2825,7 @@ function foodFull(b){
 }
 function foodPlain(b){
   const f=b.food;
-  if(!f)return'';
+  if(!f)return'杂粮碎';
   if(f.mode==='unknown')return'杂粮碎';
   if(f.parts&&f.parts.length>1)return f.parts.map(function(p){return (grainObj(p.id)||{}).name+p.pct+'%'}).join('+');
   if(f.mode==='mix')return f.main.name+'60%+'+f.sub.name+'40%';
@@ -2786,13 +2852,77 @@ const TODAY=Math.min(30,Math.max(0,(new Date()).getDate()-1));
 function daysInMonth(y,m){return new Date(y,m,0).getDate()}
 function monthArrSum(a){if(!Array.isArray(a))return 0;let t=0;for(let i=0;i<a.length;i++)t+=Math.max(0,+a[i]||0);return t}
 function histMonth(ym){return ym===WORK_YM?HEAT:(((state&&state.months)||{})[ym]||[])}
+function dayHas(ym,i){ /* 这一天是否有阅读：本机每日分钟 > 0；或（统计接口不可用时）书籍的阅读时间戳落在这一天 */
+  if((histMonth(ym)[i]||0)>0)return true;
+  if(!wrEstOn(ym))return false;
+  return !!wrBookDays().days[ym+'-'+pad(i+1)];
+}
 function monthDays(ym,upto){
   const n=ym===WORK_YM?(upto==null?HEAT.length:upto):daysInMonth(+ym.slice(0,4),+ym.slice(5));
-  let c=0;const a=histMonth(ym);for(let i=0;i<n;i++)if((a[i]||0)>0)c++;
+  let c=0;for(let i=0;i<n;i++)if(dayHas(ym,i))c++;
   return c;
 }
+/* ---- 书籍时长兜底（/readdata/detail 暂不可用时）----
+   每本已同步的书：累计分钟 b.min + 时间戳 b.wrT = {s:开始阅读, l:最近阅读, f:读完}（Unix 秒，随快照保存）。
+   分钟按「开始阅读 → 最近阅读 / 读完」经过的月份均匀摊分（只有最近阅读时间时整本计入该月）；
+   阅读天数取这些时间戳所在的日期。只在「同步过但统计接口不可用」且该月没有服务器数据时启用（wrEstOn），
+   服务器按日 / 按月数据到达后自动以服务器值为准（合并校准）；清空阅读记录后关闭，直到下次同步。 */
+let wrCoverStamp='',wrCoverSet=null,wrCoverYear='';
+function wrCovered(ym){ /* 该月是否已有服务器统计（年度逐月 / 本月按日明细 / 按日贡献） */
+  try{
+    const c=loadWereadCfg(),db=c.dayBase||{},yr=(c.rdYear&&c.rdYear.y)||'',mok=!!(c.rd&&c.rd.monthly&&c.rd.monthly.ok);
+    const stamp=(c.lastSyncTs||0)+'|'+Object.keys(db).length+'|'+yr+'|'+(mok?1:0);
+    if(!wrCoverSet||wrCoverStamp!==stamp){
+      const set={};
+      for(const k in db)if(/^\d{4}-\d{2}-\d{2}$/.test(k))set[k.slice(0,7)]=1;
+      wrCoverSet=set;wrCoverStamp=stamp;wrCoverYear=yr;
+    }
+    return wrCoverYear===ym.slice(0,4)||!!wrCoverSet[ym]||(mok&&ym===WORK_YM);
+  }catch(e){return false}
+}
+function wrEstOn(ym){return !!state.estOk&&!wrCovered(ym)}
+function ymdOf(sec){const d=new Date(sec*1000);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function ymRange(a,z){ /* a ～ z 经过的月份（最多 36 个） */
+  const A=new Date(a*1000),Z=new Date(z*1000),out=[];
+  let y=A.getFullYear(),m=A.getMonth();
+  for(let i=0;i<36;i++){
+    out.push(y+'-'+pad(m+1));
+    if(y===Z.getFullYear()&&m===Z.getMonth())break;
+    m++;if(m>11){m=0;y++}
+  }
+  return out;
+}
+let wrBkCache=null;
+function wrBookDays(){ /* {days:'YYYY-MM-DD'→1, months:'YYYY-MM'→估算分钟}，书籍数据不变时复用 */
+  let stamp=String(BOOKS.length);
+  BOOKS.forEach(function(b){const t=b.wrT||{};stamp+='|'+(b.min||0)+','+(+t.s||0)+','+(+t.l||0)+','+(+t.f||0)});
+  if(wrBkCache&&wrBkCache.stamp===stamp)return wrBkCache;
+  const days={},months={};
+  BOOKS.forEach(function(b){
+    const m=Math.max(0,+b.min||0);if(!m)return;
+    const t=b.wrT||{},L=+t.l||0,F=+t.f||0,S=+t.s||0,z=Math.max(L,F);
+    if(!z)return; /* 没有任何时间信息：不归月（不凭空捏造） */
+    if(S>0)days[ymdOf(S)]=1;
+    if(L>0)days[ymdOf(L)]=1;
+    if(F>0)days[ymdOf(F)]=1;
+    const seq=ymRange((S>0&&S<z)?S:z,z),share=m/seq.length;
+    seq.forEach(function(ym){months[ym]=(months[ym]||0)+share});
+  });
+  wrBkCache={stamp:stamp,days:days,months:months};
+  return wrBkCache;
+}
+function yearUsesEst(y){for(let m=1;m<=12;m++)if(wrEstOn(y+'-'+pad(m)))return true;return false}
 /* 某一年 12 个月的分钟（工作月按截至今天计） */
-function yearMonths(y){const out=[],ry=(y===WORK_YEAR)?rdYearMonths():[];for(let m=1;m<=12;m++){const ym=y+'-'+pad(m);let v=monthArrSum(histMonth(ym));for(let i=0;i<ry.length;i++)if(+ry[i].m===m&&+ry[i].min>v)v=+ry[i].min;out.push(v)}return out}
+function yearMonths(y){
+  const out=[],ry=(y===WORK_YEAR)?rdYearMonths():[],est=wrBookDays().months;
+  for(let m=1;m<=12;m++){
+    const ym=y+'-'+pad(m);let v=monthArrSum(histMonth(ym));
+    for(let i=0;i<ry.length;i++)if(+ry[i].m===m&&+ry[i].min>v)v=+ry[i].min;
+    if(wrEstOn(ym)){const e=Math.round(est[ym]||0);if(e>v)v=e} /* 统计接口不可用：用书籍累计时长按月摊分的估算值垫底 */
+    out.push(v);
+  }
+  return out;
+}
 function yearTotalOf(y){return yearMonths(y).reduce(function(a,b){return a+b},0)}
 function yearHasHist(y){const h=(state&&state.months)||{};return Object.keys(h).some(function(k){return k.slice(0,4)===String(y)})||(y===WORK_YEAR&&rdYearMonths().length>0)}
 function yearDays(y){let c=0;for(let m=1;m<=12;m++){const ym=y+'-'+pad(m);c+=monthDays(ym,ym===WORK_YM?TODAY+1:null)}
@@ -2803,11 +2933,11 @@ function yearLongestStreak(y){
   let best=0,run=0;
   for(let m=1;m<=12;m++){
     const ym=y+'-'+pad(m),a=histMonth(ym),n=ym===WORK_YM?TODAY+1:daysInMonth(y,m);
-    for(let i=0;i<n;i++){if((a[i]||0)>0){run++;if(run>best)best=run}else run=0}
+    for(let i=0;i<n;i++){if(dayHas(ym,i)){run++;if(run>best)best=run}else run=0}
   }
   return best;
 }
-const state={view:0,tab:0,goal:60,repMode:0,addDay:0,addMin:25,trackBuilt:false,shelfMode:'grid',recTab:'today',pageGrid:1,pagePaw:1,perPage:6,pawFilter:5,petBonus:{},petSat:null,lastGrain:-1,feedTotal:0,pet:{chosen:false,unlocked:[],cur:0,feedCnt:{}},
+const state={view:0,tab:0,goal:60,repMode:0,addDay:0,addMin:25,trackBuilt:false,shelfMode:'grid',recTab:'today',pageGrid:1,pagePaw:1,perPage:5,pawFilter:5,petBonus:{},petSat:null,lastGrain:-1,feedTotal:0,pet:{chosen:false,unlocked:[],cur:0,feedCnt:{}},
 petForm:{},petBranch:{},petStage:{},petW:{},petW4:{},avoidGrains:{},titleShow:{},styleMem:{},badgeAt:{},badgeShow:{},routeAt:{},routeShow:{},
 expLog:[],vlogPage:1,expPage:1,months:{}};
 
@@ -2873,9 +3003,27 @@ function renderTabs(){
 function pawRow(n,s){
   const w=document.createElement('span');w.className='prow';
   for(let i=0;i<5;i++){
-    w.appendChild(sprCanvas(SPR.paw,s,i<n?PAL:{'0':'#9a9284','.':null}));
+    w.appendChild(sprCanvas(SPR.paw,s,i<n?PAL:GRY));
   }
   return w;
+}
+/* 搜索：只筛列表，不改四态数量与爪印榜统计；关键词只存在内存里（不写快照） */
+function bpQ(){return String(state.query||'').trim().toLowerCase()}
+function bpMatchQ(b){
+  const q=bpQ();if(!q)return true;
+  return String(b.t||'').toLowerCase().indexOf(q)>=0||String(b.a||'').toLowerCase().indexOf(q)>=0;
+}
+function bpClearSearch(focus){
+  state.query='';state.pageGrid=1;state.pagePaw=1;
+  const si=$('shelfSearch');if(si)si.value='';
+  const cl=$('searchClear');if(cl)cl.hidden=true;
+  renderShelfBody();
+  if(focus&&si)si.focus();
+}
+function bpSearchInput(v){
+  state.query=String(v||'');state.pageGrid=1;state.pagePaw=1;
+  const cl=$('searchClear');if(cl)cl.hidden=!state.query;
+  renderShelfBody();
 }
 function renderGrid(){
   const g=$('grid');g.innerHTML='';
@@ -2889,8 +3037,11 @@ function renderGrid(){
     st=TABS[state.tab].k;
     list=BOOKS.filter(function(x){return x.st===st});
   }
-  /* 分页 · 每页数量可在显示设置调整（默认 6） */
-  const PS=state.perPage||6;
+  /* 搜索：按书名 / 作者实时筛选当前书架或爪印榜（四态标签上的数量仍按全部书籍统计） */
+  const q=bpQ();
+  if(q)list=list.filter(bpMatchQ);
+  /* 分页 · 每页数量可在显示设置调整（默认 5） */
+  const PS=state.perPage||5;
   const key=paw?'pagePaw':'pageGrid';
   const pages=Math.max(1,Math.ceil(list.length/PS));
   if(state[key]>pages)state[key]=pages;
@@ -2965,27 +3116,52 @@ function renderGrid(){
     next.onclick=function(){state[key]++;renderGrid()};
     pg.appendChild(prev);pg.appendChild(info);pg.appendChild(next);
   }
-  renderShelfFoot(paw,st,list);
+  renderShelfFoot(paw,st,list,q);
   pxify(g);
 }
 /* 书架底部：列表为空 → 空状态卡片（「+ 添加书籍」左上角 · 像素猫狗与去同步/导入提示居中 · 「喂养中」状态文案贴底）；
    有书 → 原状态条，添加按钮留在书架标题栏下方的工具行 */
-function renderShelfFoot(paw,st,list){
+function renderShelfFoot(paw,st,list,q){
+  q=q||'';
   const empty=list.length===0;
   const bar=$('shelfBar');
-  if(bar)bar.hidden=empty;
+  if(bar)bar.hidden=empty&&!q; /* 搜索无结果时保留工具行：搜索框和清空按钮要能点到 */
   const foot=$('shelfFoot');
   foot.hidden=false;foot.innerHTML='';
   foot.classList.toggle('empty',empty);
   const stFree=st==='free';
   if(empty){
+    if(q){ /* 搜索空状态：像素小猫 + 「没有找到书宠」 */
+      const mid0=document.createElement('div');mid0.className='ef-mid';
+      const pic0=document.createElement('span');pic0.className='ef-pic';
+      pic0.appendChild(sprCanvas(SPR.catsleep,3,PETPAL));
+      mid0.appendChild(pic0);
+      const tx0=document.createElement('div');tx0.className='ef-tx';
+      const a0=document.createElement('b');a0.textContent='没有找到书宠';
+      const b0=document.createElement('span');b0.textContent='换一个书名或作者试试，或者清空搜索';
+      tx0.appendChild(a0);tx0.appendChild(b0);
+      mid0.appendChild(tx0);
+      foot.appendChild(mid0);
+      const acts0=document.createElement('div');acts0.className='ef-acts';
+      const cb=document.createElement('button');cb.type='button';cb.className='btn sm ghost pxc p1';cb.textContent='清空搜索';
+      cb.onclick=function(){bpClearSearch(true)};
+      acts0.appendChild(cb);
+      foot.appendChild(acts0);
+      const sta0=document.createElement('div');sta0.className='ef-status';
+      const s0=document.createElement('b');s0.textContent='搜索「'+q+'」 · 0 本';
+      sta0.appendChild(s0);
+      sta0.appendChild(document.createTextNode(' · 换个关键词再找找，或清空搜索回到全部书宠'));
+      foot.appendChild(sta0);
+      foot.__px=0;pxify(foot.parentElement);
+      return;
+    }
     const top=document.createElement('div');top.className='ef-top';
     top.appendChild(mkAddBtn());
     const z0=document.createElement('span');z0.className='zzz';z0.textContent='Z z Z…';top.appendChild(z0);
     foot.appendChild(top);
     const mid=document.createElement('div');mid.className='ef-mid';
     const pic=document.createElement('span');pic.className='ef-pic';
-    pic.appendChild(sprCanvas(stFree?SPR.dogsleep:SPR.catsleep,3));
+    pic.appendChild(sprCanvas(stFree?SPR.dogsleep:SPR.catsleep,3,PETPAL));
     mid.appendChild(pic);
     const tx=document.createElement('div');tx.className='ef-tx';
     const t1=document.createElement('b');
@@ -3060,6 +3236,16 @@ function renderShelfBody(){
   $('pawBar').hidden=!paw;
   $('pawBanner').hidden=!paw;
   if(paw){renderPawFilter();renderPawBanner();}else renderTabs();
+  const hint=$('sbHint'),qq=bpQ();
+  if(hint){ /* 工具行提示：无搜索 = 原提示；有搜索 = 当前书架 / 爪印档里命中几本 */
+    if(!qq)hint.textContent='手动录入 · 自动配粮';
+    else{
+      let n=0;
+      BOOKS.forEach(function(b){if(paw?(b.rate>0&&(state.pawFilter==='all'||b.rate===state.pawFilter)):(b.st===TABS[state.tab].k))if(bpMatchQ(b))n++});
+      hint.textContent='找到 '+n+' 本 ·「'+String(state.query||'').trim()+'」';
+    }
+    hint.classList.toggle('hit',!!qq);
+  }
   renderGrid();
 }
 function drawWeek(){
@@ -3397,15 +3583,18 @@ function bestRows(){
     const longest=fed.slice().sort(function(a,b){return (b.min||0)-(a.min||0)})[0];
     rows.push(['book','读得最久',longest.t+' · '+longest.min+' 分钟']);
   }
+  /* 最快养成 / 最果断放生：只在有累计分钟的书里选；一本都没有分钟时显示该书 +「累计分钟 —」，绝不显示 0 分钟 */
+  const pickMin=function(list){const timed=list.filter(function(b){return (b.min||0)>0});return (timed.length?timed:list).slice().sort(function(a,b){return (a.min||0)-(b.min||0)})[0]};
+  const minTxt=function(b){return (b.min||0)>0?(b.min+' 分钟'):'累计分钟 —'};
   const done=BOOKS.filter(function(b){return b.st==='done'});
   if(done.length){
-    const fast=done.slice().sort(function(a,b){return (a.min||0)-(b.min||0)})[0];
-    rows.push(['crown','最快养成',fast.t+' · '+fast.min+' 分钟完读']);
+    const fast=pickMin(done);
+    rows.push(['crown','最快养成',fast.t+' · '+((fast.min||0)>0?(minTxt(fast)+'完读'):'累计分钟 —')]);
   }
   const free=BOOKS.filter(function(b){return b.st==='free'});
   if(free.length){
-    const quick=free.slice().sort(function(a,b){return (a.min||0)-(b.min||0)})[0];
-    rows.push(['dogsleep','最果断放生',quick.t+' · '+quick.min+' 分钟放归']);
+    const quick=pickMin(free);
+    rows.push(['dogsleep','最果断放生',quick.t+' · '+((quick.min||0)>0?(minTxt(quick)+'放归'):'累计分钟 —')]);
   }
   return rows;
 }
@@ -3450,8 +3639,8 @@ function freeCount(){return BOOKS.filter(function(b){return b.st==='free'}).leng
 function ratedCount(){return BOOKS.filter(function(b){return b.rate>0}).length}
 function fivePawCount(){return BOOKS.filter(function(b){return b.rate===5}).length}
 function reviewCount(){return BOOKS.filter(function(b){return (b.review||'').length>0}).length}
-function grainDays(){return HEAT.filter(function(v){return v>0}).length}
-function streakDays(){let s=0;for(let i=TODAY;i>=0&&HEAT[i]>0;i--)s++;return s}
+function grainDays(){return monthDays(WORK_YM,TODAY+1)}
+function streakDays(){let s=0;for(let i=TODAY;i>=0&&dayHas(WORK_YM,i);i--)s++;return s}
 function deepDays(){return HEAT.filter(function(v){return v>=60}).length}
 function styleCount(g){let c=0;BOOKS.forEach(function(b){if((b.st==='feed'||b.st==='done')&&b.food&&b.food.main&&b.food.main.id===g)c++});return c}
 function styleKinds(){const g={};BOOKS.forEach(function(b){if((b.st==='feed'||b.st==='done')&&b.food&&b.food.main)g[b.food.main.id]=1});return Object.keys(g).length}
@@ -3717,7 +3906,7 @@ function grainList(){
   return Object.keys(map).map(function(k){return map[k]}).sort(function(a,b){return b.n-a.n});
 }
 let siloOpen=false;
-let wallOpen=false;
+let wallPage=1,wallMode=-1,wallLen=-1; /* 年度 / 本月书单分页：切换视图或数据变化时回到第 1 页 */
 function renderPetCard(){
   const c=$('petCard');if(!c)return;
   c.innerHTML='';
@@ -3728,9 +3917,9 @@ function renderPetCard(){
   const av=document.createElement('span');av.className='ppav pxc p1';
   if(isPetChosen()){
     const sp=spById(state.pet.cur);
-    av.appendChild(petCanvas(state.pet.cur,sp.spr,3,PAL,{idx:state.pet.cur-1}));
+    av.appendChild(petCanvas(state.pet.cur,sp.spr,3,PETPAL,{idx:state.pet.cur-1}));
   }else{
-    av.appendChild(sprCanvas(SPR.catface,3,{'0':'#9a9284','.':null}));
+    av.appendChild(sprCanvas(SPR.catface,3,GRY));
   }
   row.appendChild(av);
   const meta=document.createElement('div');meta.className='petmeta';
@@ -3907,7 +4096,7 @@ function renderPetBox(){
       if(state.petStage[i]>=4&&state.petBranch[i])return PET_SPR[i].growth[state.petBranch[i]];
       return PET_SPR[i].init;
     })();
-    d.appendChild(un?petCanvas(i,spKey||s2.spr,3,PAL,{idx:i-1}):sprCanvas(SPR[spKey]||SPR[s2.spr],2,SIL));
+    d.appendChild(un?petCanvas(i,spKey||s2.spr,3,PETPAL,{idx:i-1}):sprCanvas(SPR[spKey]||SPR[s2.spr],2,SIL));
     const n=document.createElement('span');n.className='sn';n.textContent=isPetChosen()&&un?petFormOf(i):s2.name;d.appendChild(n);
     const t1=document.createElement('span');t1.className='fp trow';
     t1.textContent=isPetChosen()&&un?('称号 '+trainerTitleOf(i)):'称号 —';
@@ -3999,7 +4188,7 @@ function renderPetBox(){
     const growing=state.petStage[cn]>=4&&state.petBranch[cn]===br;
     const sprKey=settled?PET_SPR[cn].ult[br]:PET_SPR[cn].growth[br];
     const d=document.createElement('div');d.className='form pxc p1'+(settled?' now':(growing?' growing':' lock'));
-    d.appendChild(settled||growing?petCanvas(cn,sprKey,2,PAL,{idx:branches.indexOf(br)%3}):sprCanvas(SPR[sprKey],2,SIL));
+    d.appendChild(settled||growing?petCanvas(cn,sprKey,2,PETPAL,{idx:branches.indexOf(br)%3}):sprCanvas(SPR[sprKey],2,SIL));
     const n=document.createElement('span');n.className='fn';
     n.textContent=settled?state.petForm[cn]:(growing?petFormOf(cn)+'（成长）':'？？？');
     d.appendChild(n);
@@ -4072,14 +4261,16 @@ function renderReportExtras(){
     d0.setMonth(d0.getMonth()-1);
     const pk=d0.getFullYear()+'-'+pad(d0.getMonth()+1);
     const pa=hist[pk];
-    statGrid(tc,[[ms,'总阅读分钟'],[Math.round(ms/(TODAY+1)),'日均分钟'],[signedDelta(ms,Array.isArray(pa)?monthArrSum(pa):null),'较上月']]);
+    const paSum=Math.max(Array.isArray(pa)?monthArrSum(pa):0,wrEstOn(pk)?Math.round(wrBookDays().months[pk]||0):0);
+    statGrid(tc,[[ms,'总阅读分钟'],[Math.round(ms/(TODAY+1)),'日均分钟'],[signedDelta(ms,paSum>0?paSum:null),'较上月']]);
   }else{
     const yt=yearTotalOf(WORK_YEAR);
     const py=WORK_YEAR-1,pyk=[];
     for(let m=1;m<=12;m++)pyk.push(py+'-'+pad(m));
-    let pySum=null;
-    pyk.forEach(function(k){if(Array.isArray(hist[k]))pySum=(pySum||0)+monthArrSum(hist[k])});
-    statGrid(tc,[[yt,'总阅读分钟'],[yt>0?Math.round(yt/365*10)/10:0,'日均分钟'],[signedDelta(yt,pySum),'较去年']]);
+    const pyEst=wrBookDays().months;
+    let pySum=0;
+    pyk.forEach(function(k){pySum+=Math.max(Array.isArray(hist[k])?monthArrSum(hist[k]):0,wrEstOn(k)?Math.round(pyEst[k]||0):0)});
+    statGrid(tc,[[yt,'总阅读分钟'],[yt>0?Math.round(yt/365*10)/10:0,'日均分钟'],[signedDelta(yt,pySum>0?pySum:null),'较去年']]);
   }
   t.appendChild(tc);
   pxify(t);
@@ -4107,35 +4298,34 @@ function renderReportExtras(){
   fc.appendChild(emptyNote(hasBooks?((month?'本月':'年度')+'书宠四态 · 按当前书架实时统计'):'暂无记录 · 书架还没有书'));
   fl.appendChild(fc);
   pxify(fl);
-  /* 书单清单：累计分钟 > 0 的书（先展示 6 项，可展开） */
+  /* 书单清单：累计分钟 > 0 的书 · 每页 8 本（2 列 × 4 行）· 上一页 / 第 X / Y 页 / 下一页 · 不足一页隐藏分页 */
   const w=$('rpWall');w.innerHTML='';
   const wallTag=$('rpWallTag');
   if(wallTag)wallTag.textContent=(month?'本月书单':'年度书单')+' · 粮仓产出';
   const wc=document.createElement('div');wc.className='card pxc';
   const list=BOOKS.filter(function(x){return x.min>0}).slice().sort(function(a,b){return b.min-a.min});
+  if(wallMode!==state.repMode||wallLen!==list.length){wallPage=1;wallMode=state.repMode;wallLen=list.length}
   if(!list.length){
     wc.appendChild(emptyNote('暂无记录 · 还没有翻过的书（累计分钟大于 0 的书会出现在这里）'));
   }else{
-    const shown=wallOpen?list:list.slice(0,6);
+    const WALL_PS=8,pages=Math.max(1,Math.ceil(list.length/WALL_PS));
+    wallPage=Math.min(pages,Math.max(1,wallPage));
     const bl=document.createElement('div');bl.className='blist';
-    shown.forEach(function(x){
+    list.slice((wallPage-1)*WALL_PS,wallPage*WALL_PS).forEach(function(x){
       const row=document.createElement('div');row.className='brow';
       const ic=document.createElement('span');ic.className='bic';
       const shp=(x.food&&x.food.main&&SHP[x.food.main.shape])?SHP[x.food.main.shape]:SHP.crumbs;
-      ic.appendChild(sprCanvas(shp,1.5,PAL));
+      ic.appendChild(sprCanvas(shp,2,PAL));
       row.appendChild(ic);
       const tx=document.createElement('span');tx.className='btx';
-      tx.innerHTML='<b>'+x.t+'</b><i>'+x.min+' 分 · '+foodFull(x)+'</i>';
+      tx.innerHTML='<b>'+wrEsc(x.t)+'</b><i><span class="bmin">'+x.min+' 分</span> · '+((x.food&&foodFull(x))||'杂粮碎')+'</i>';
       row.appendChild(tx);
       bl.appendChild(row);
     });
     wc.appendChild(bl);
-    if(list.length>6){
-      const more=document.createElement('button');more.className='gmore';
-      more.textContent=wallOpen?'收起 ▴':'展开全部 '+list.length+' 本 ▾';
-      more.onclick=function(){wallOpen=!wallOpen;renderReport()};
-      wc.appendChild(more);
-    }
+    const bar=document.createElement('div');
+    listPager(bar,wallPage,pages,function(p){wallPage=p;renderReport()});
+    wc.appendChild(bar);
     const cap=document.createElement('p');cap.className='wallcap';
     cap.textContent='共 '+list.length+' 本书被翻阅 · 粮名来自十种标准粮';
     wc.appendChild(cap);
@@ -4205,6 +4395,7 @@ function listEmpty(box,text){
 }
 /* 版本日志（静态 · 最新在前） */
 const VLOG=[
+  {v:"v2.15",d:"12-25",t:"同步：单书时长 / 分类到账后自动修正配粮（杂粮碎 → 标准粮），累计 0 分钟且未读完的书归入待领养；报告：阅读统计接口不可用时按书籍累计时长兜底估算年度趋势 / 本月分钟 / 阅读天数 / 连续天数，修复「最快养成 0 分钟」；年度书单每页 8 本分页；书架新增搜索框（书名 / 作者）；成就墙改为「路线名·阶段名 + 状态」，点击整格打开路线弹窗设为展示；主题色全量适配像素图标 / 封面 / 点阵纹理 / 遮罩；书架默认每页 5 本"},
   {v:"v2.14",d:"12-25",t:"同步按微信读书 Agent Gateway 1.0.7 规范重写（平铺请求体、指数退避、三级缓存、先书架后时长、按日明细统计）；配色主题 8 槽位更新为 海 / 天空 / 森林 / 梦幻 并加入三只书宠的像素微互动；应用图标、favicon 与头像更新"},
   {v:"v2.13",d:"12-24",t:"添加书籍弹窗改为固定头部 / 可滚动内容 / 固定底部按钮三段式；微信读书同步改为书单先入库、单书时长逐本补充，按 bookId 记录每书同步状态并支持断点续传"},
   {v:"v2.12",d:"12-24",t:"修复选宠后训练师档案不刷新：阶段称号 / LV.x / 升级进度随选宠、切换主宠、投喂升级、导入备份、刷新即时重算；新增「+ 添加书籍」：书名、作者、书风多选排序自动配粮、四态、累计分钟、爪印评分、短评，本地书按内部 ID 区分，微读同步不覆盖不重复；书架空状态重排：添加按钮左上、提示居中、状态文案贴底"},
@@ -4285,28 +4476,33 @@ function renderBadges(){
   const w=$('badgeWall');w.innerHTML='';
   ROUTES.forEach(function(rt){
     const t=routeTier(rt);
-    const tier=rt.tiers[Math.max(0,t-1)];
-    const locked=t===0;
-    const d=document.createElement('div');d.className='bdg pxc p1'+(locked?' lock':'');
-    const ic=document.createElement('span');ic.className='ic';
-    ic.appendChild(sprCanvas(SPR[rt.ic],2,locked?{'0':'#9a9284','.':null}:PAL));
-    if(locked)ic.appendChild(sprCanvas(SPR.lock,1,{'0':'#9a9284','.':null}));
-    d.appendChild(ic);
-    const n=document.createElement('span');n.className='bn';n.textContent=rt.name;d.appendChild(n);
     const top=Math.max(0,t-1);
-    const pick0=state.routeShow[rt.id];
-    const shown=(pick0!=null&&pick0<=top)?pick0:top;
+    const locked=t===0;
+    const pick=state.routeShow[rt.id];
+    const shown=(pick!=null&&pick<=top)?pick:top; /* 默认展示已解锁的最高阶；无解锁 = 第 1 阶剪影 */
     const atT=(state.routeAt[rt.id]||[])[shown]||'';
-    /* 状态行精简为单行「已解锁·N阶 / 未解锁」· 获得时间只在弹窗里显示 */
-    const tl=document.createElement('span');tl.className='bp'+(locked?'':' done');
-    tl.textContent=locked?'未解锁':'已解锁·'+(shown+1)+'阶';
-    tl.title=locked?('未解锁 · 达成第 1 阶「'+rt.tiers[0].n+'」后点亮'):('第 '+(shown+1)+' 阶「'+rt.tiers[shown].n+'」'+(atT?' · 获得于 '+atT:''));
+    const d=document.createElement('div');d.className='bdg pxc p1'+(locked?' lock':'');
+    d.setAttribute('role','button');d.tabIndex=0;
+    const ic=document.createElement('span');ic.className='ic';
+    ic.appendChild(sprCanvas(SPR[rt.ic],2,locked?GRY:PAL));
+    if(locked)ic.appendChild(sprCanvas(SPR.lock,1,GRY));
+    d.appendChild(ic);
+    /* 第一行：路线名 · 当前展示的阶段名（两行内截断） */
+    const n=document.createElement('span');n.className='bn';
+    n.textContent=rt.name+'·'+rt.tiers[shown].n;d.appendChild(n);
+    /* 第二行：状态（已解锁·第 N 阶 / 锁 + 未解锁） */
+    const tl=document.createElement('span');tl.className='bp'+(locked?' no':'');
+    if(locked){
+      const lk=document.createElement('span');lk.className='lk';lk.appendChild(sprCanvas(SPR.lock,1,GRY));tl.appendChild(lk);
+      tl.appendChild(document.createTextNode('未解锁'));
+    }else{
+      tl.textContent='已解锁·第'+(shown+1)+'阶';
+    }
     d.appendChild(tl);
-    d.title=rt.name+' · '+(locked?'未解锁':'已解锁 '+t+'/4 阶')+' · 点击查看各阶进度与获得时间';
-    const sw=document.createElement('button');sw.type='button';sw.className='bswap';sw.textContent='换一个展示';
-    sw.onclick=function(ev){ev.stopPropagation();openRouteDlg(rt)};
-    d.appendChild(sw);
-    d.onclick=function(){openRouteDlg(rt)};
+    d.title=rt.name+' · '+rt.tiers[shown].n+' · '+(locked?'未解锁 · 达成「'+rt.tiers[0].c+'」后点亮':('已解锁 '+(shown+1)+'/4 阶'+(atT?' · 获得于 '+atT:'')))+' · 点击查看各阶进度并设置展示';
+    const open=function(){openRouteDlg(rt)};
+    d.onclick=open;
+    d.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open()}};
     w.appendChild(d);
   });
   const lc=document.querySelector('#bdgLit');
@@ -4317,13 +4513,13 @@ function renderBadges(){
 }
 /* 路线弹窗：路线像素图标 + 路线名 + 当前 X/4 阶 → 一行计数口径 → 4 张阶段卡片
    （阶段名 / 明确解锁条件 / 像素进度条 + 进度数字 / 状态徽章 / 设为展示） */
-function openRouteDlg(rt){
+function openRouteDlg(rt,just){ /* just：刚设为展示的阶（闪一下高亮） */
   const t=routeTier(rt);
   const top=Math.max(0,t-1);
   const pick=state.routeShow[rt.id];
   const cur=(pick!=null&&pick<=top)?pick:top; /* 与墙上格子展示的阶段一致 */
   const ic=$('bdgIcon');ic.innerHTML='';
-  ic.appendChild(sprCanvas(SPR[rt.ic],2,t>0?PAL:{'0':'#9a9284','.':null}));
+  ic.appendChild(sprCanvas(SPR[rt.ic],2,t>0?PAL:GRY));
   $('bdgName').textContent=rt.name;
   $('bdgTier').textContent=t>0?('当前 '+t+' / 4 阶 · '+rt.tiers[top].n):'当前 0 / 4 阶 · 尚未解锁';
   $('bdgNote').textContent=rt.note||'';
@@ -4335,7 +4531,7 @@ function openRouteDlg(rt){
     const raw=tier.cur();
     const val=Math.min(raw,tier.goal);
     const pct=Math.min(100,Math.round(raw/tier.goal*100));
-    const card=document.createElement('div');card.className='tier pxc p1'+(done?'':' lock')+(isCur?' cur':'');
+    const card=document.createElement('div');card.className='tier pxc p1'+(done?'':' lock')+(isCur?' cur':'')+(just===i?' just':'');
     const h=document.createElement('div');h.className='tr-h';
     const nm=document.createElement('span');nm.className='tr-n';nm.textContent=(i+1)+' 阶 · '+tier.n;h.appendChild(nm);
     const bd=document.createElement('span');bd.className='tr-b'+(done?'':' no')+(isCur?' cur':'');
@@ -4355,9 +4551,10 @@ function openRouteDlg(rt){
     sw.onclick=function(){
       if(!done||isCur)return;
       state.routeShow[rt.id]=i;
-      saveData();        /* 其中 renderBadges 会立即更新墙上的格子 */
-      openRouteDlg(rt);  /* 重新渲染：该阶段高亮为「当前展示」 */
-      toast('已设为展示');
+      saveData();              /* saveData 内部会重画成就墙：对应格子立即换成这一阶 */
+      renderBadges();
+      openRouteDlg(rt,i);      /* 重新渲染：该阶段高亮为「当前展示」并闪两下 */
+      toast('已设为展示 · '+rt.name+'「'+tier.n+'」· 成就墙已更新');
     };
     f.appendChild(sw);card.appendChild(f);
     w.appendChild(card);
@@ -4433,7 +4630,12 @@ function updateTrack(){
   $('goalVal').textContent=state.goal;
 }
 /* 统计一律由每日明细（HEAT）实时计算 · 无数据显示 0 */
-function monthSumMin(){let t=0;for(let i=0;i<=TODAY;i++)t+=HEAT[i]||0;if(!wrServerDaily()){const s=rdTotal('monthly');if(s>t)t=s}return t}
+function monthSumMin(){
+  let t=0;for(let i=0;i<=TODAY;i++)t+=HEAT[i]||0;
+  if(!wrServerDaily()){const s=rdTotal('monthly');if(s>t)t=s}
+  if(wrEstOn(WORK_YM)){const e=Math.round(wrBookDays().months[WORK_YM]||0);if(e>t)t=e} /* 统计接口不可用：本月用书籍时长估算值垫底 */
+  return t;
+}
 function weekSumMin(){ /* 本周 = 本周一 00:00 至今天（跨月自动回读历史月明细） */
   const now=new Date(),wd=(now.getDay()+6)%7;let s=0;
   for(let off=wd;off>=0;off--){
@@ -4472,13 +4674,14 @@ function renderLog(){
   const w=$('calGrid');w.innerHTML='';
   const offset=new Date(WORK_YEAR,WORK_MONTH-1,1).getDay(); /* 当月 1 日的真实星期 */
   for(let i=0;i<offset;i++){const e=document.createElement('span');e.className='cal-cell';w.appendChild(e);}
-  const days=HEAT.slice(0,TODAY+1).filter(function(v){return v>0}).length;
+  const days=monthDays(WORK_YM,TODAY+1);
   $('calSum').textContent=days+'/'+(TODAY+1)+' 天';
   HEAT.forEach(function(v,i){
     const lv=v===0?0:(v<40?1:(v<60?2:3));
     const cell=document.createElement('span');cell.className='cal-cell'+(lv===3?' lv3':'');
-    if(lv>0)cell.appendChild(sprCanvas(SPR.paw,3,lv===3?{'0':'#efe9d9','.':null}:{'0':lv===1?'#b3ac9c':'#7d7668','.':null}));
-    cell.title=(i+1)+'日 · '+v+' 分钟';
+    if(lv>0)cell.appendChild(sprCanvas(SPR.paw,3,lv===3?LIT:(lv===1?DIM:DIM2)));
+    if(lv===0&&i<=TODAY&&dayHas(WORK_YM,i)){cell.appendChild(sprCanvas(SPR.paw,3,DIM));cell.title=(i+1)+'日 · 微读有阅读记录（分钟待校准）'} /* 兜底日期：只有书籍时间戳、没有分钟 */
+    cell.title=cell.title||((i+1)+'日 · '+v+' 分钟');
     w.appendChild(cell);
   });
   // 时间线（最近 10 天）
@@ -4533,9 +4736,10 @@ function renderReport(){
   const vals=month?HEAT.slice():yearMonths(WORK_YEAR);
   const total=month?monthSumMin():yearTotalOf(WORK_YEAR);
   const rdDays=month?monthDays(WORK_YM,TODAY+1):yearDays(WORK_YEAR);
-  $('rpVizCap').textContent=month
+  const estNote=(month?wrEstOn(WORK_YM):yearUsesEst(WORK_YEAR))?' · 按书籍累计时长估算，阅读统计接口恢复后自动校准':'';
+  $('rpVizCap').textContent=(month
     ?('本月每日分钟分布 · 共 '+total+' 分 · '+rdDays+' 天有阅读')
-    :('全年 12 个月分钟趋势 · 合计 '+total+' 分 · '+rdDays+' 天有阅读');
+    :('全年 12 个月分钟趋势 · 合计 '+total+' 分 · '+rdDays+' 天有阅读'))+estNote;
   // 画布：先画基线；总分钟为 0（含清空数据后）不画任何柱子
   const cv=$('rpCanvas'),ctx=cv.getContext('2d');
   ctx.clearRect(0,0,cv.width,cv.height);
@@ -4549,20 +4753,21 @@ function renderReport(){
       const v=+v0||0;if(v<=0)return;
       const h=Math.max(4,Math.round(v/mx*88)),y=100-h;
       if(month){
-        ctx.fillStyle=v<40?'#9a9284':(v<60?'#6e675b':'#1c1914');
+        ctx.fillStyle=v<40?PAL['3']:(v<60?PAL['2']:PAL['0']);
         ctx.fillRect(4+i*9.5,y,6,h);
       }else{
-        ctx.fillStyle=(i+1)===WORK_MONTH?'#1c1914':'#6e675b';
+        ctx.fillStyle=(i+1)===WORK_MONTH?PAL['0']:PAL['2'];
         ctx.fillRect(10+i*24,y,16,h);
       }
     });
   }
-  ctx.fillStyle='#1c1914';ctx.font='8px PStart';ctx.textBaseline='top';
+  ctx.fillStyle=PAL['0'];ctx.font='8px PStart';ctx.textBaseline='top';
   if(month){ctx.fillText('1',4,104);ctx.fillText('15',136,104);ctx.fillText('31',282,104)}
   else{for(let i=0;i<12;i++){const x=10+i*24;ctx.fillText(String(i+1),x+6-(i>8?2:0),104)}}
   const emp=$('rpEmpty');
   emp.hidden=maxV>0;
-  emp.textContent=month?'暂无本月阅读数据':'暂无年度阅读数据';
+  /* 本月有估算分钟但拿不到每日明细（统计接口不可用）：不写「暂无数据」，说明每日明细待校准 */
+  emp.textContent=month?(total>0?'每日明细待阅读统计接口校准 · 本月累计 '+total+' 分钟为估算值':'暂无本月阅读数据'):'暂无年度阅读数据';
   // 统计卡片：与图表同一份真实数据
   const st=$('rpStats');st.innerHTML='';
   const doneC=BOOKS.filter(function(b){return b.st==='done'}).length;
@@ -4634,6 +4839,94 @@ function backupInitialOnce(){ /* 只在首次写入，之后永不覆盖 */
 }
 function savedTheme(){try{const v=localStorage.getItem('bpTheme');return THEMES.some(function(t){return t.id===v})?v:null}catch(e){return null}}
 function themeById(id){for(let i=0;i<THEMES.length;i++){if(THEMES[i].id===id)return THEMES[i]}return THEMES[0]}
+/* ============ 主题色板 / 纹理全量适配 ============
+   画布里的像素图标、封面、图表不走 CSS 变量，所以每次切主题按 CSS 变量重算一套色板：
+   · PAL：'0' 取 --ink，'5' 取 --paper2，中间 4 阶线性过渡 —— 浅色主题是深像素，深色主题是亮像素
+   · PL：PAL 的反向（用在 --ink 底色上的高亮图标）· GRY / LIT / DIM / DIM2 / SIL：单色板
+   · 封面底色：--bg → --paper2 之间的 4 阶（默认主题逐色还原原始米灰）
+   · 点阵纹理（.d75 / .rule / 分隔线 / 轨道点 / 日历点）：按主题颜色重新生成 data-URI 写入 --tex-* 变量
+   三只书宠本体固定用 PETPAL，不参与重算；主题切换后所有已显示的画布立即重画并持久化 */
+function hexRGB(h){
+  h=String(h||'').trim().replace('#','');
+  if(h.length===3)h=h.split('').map(function(c){return c+c}).join('');
+  if(!/^[0-9a-fA-F]{6}$/.test(h))return null;
+  const n=parseInt(h,16);return [(n>>16)&255,(n>>8)&255,n&255];
+}
+function mixHex(a,b,t){
+  const A=hexRGB(a),B=hexRGB(b);
+  if(!A||!B)return (A?a:b)||'#000000';
+  const r=Math.round(A[0]+(B[0]-A[0])*t),g=Math.round(A[1]+(B[1]-A[1])*t),bl=Math.round(A[2]+(B[2]-A[2])*t);
+  return '#'+((1<<24)|(r<<16)|(g<<8)|bl).toString(16).slice(1);
+}
+function bpReadVars(){
+  try{
+    const cs=getComputedStyle(document.body),v=function(n){return (cs.getPropertyValue(n)||'').trim()};
+    ['bg','bg2','paper','paper2','ink','ink2','g','g2','shadow','dot','onink','acc','acc2','accd'].forEach(function(k){const x=v('--'+k);if(x)TCOL[k]=x});
+  }catch(e){}
+}
+function bpThemePal(){
+  bpReadVars();
+  if((document.body.getAttribute('data-theme')||'mi')==='mi'){
+    ['0','1','2','3','4','5'].forEach(function(k){PAL[k]=PET0[k];PL[k]=PL0[k];PAL_CART[k]=CART0[k]});
+  }else{
+    const R=[0,.14,.38,.59,.8,1],C=TCOL;
+    R.forEach(function(r,i){PAL[String(i)]=mixHex(C.ink,C.paper2,r);PL[String(i)]=mixHex(C.ink,C.paper2,1-r)});
+    PAL_CART['0']=C.ink;PAL_CART['1']=C.ink2;PAL_CART['2']=C.g;PAL_CART['3']=C.onink;PAL_CART['4']=C.paper;PAL_CART['5']=C.paper2;
+  }
+  ['0','1','2','3','4','5'].forEach(function(k){SIL[k]=mixHex(TCOL.g,TCOL.bg,.2)});
+  GRY['0']=TCOL.g;LIT['0']=PAL['5'];DIM['0']=TCOL.dot;DIM2['0']=TCOL.g2;
+}
+function bpCoverPal(){
+  if((document.body.getAttribute('data-theme')||'mi')==='mi')return {bgs:['#e9e4d6','#dcd6c6','#c8c2b2','#efe9db'],ink:PAL['0'],g1:PAL['1'],g2:PAL['2'],g3:PAL['3'],g4:PAL['4'],hi:PAL['5']};
+  const b=TCOL.bg,p=TCOL.paper2;
+  return {bgs:[mixHex(b,p,.5),mixHex(b,p,.68),mixHex(b,p,.84),mixHex(b,p,.95)],ink:PAL['0'],g1:PAL['1'],g2:PAL['2'],g3:PAL['3'],g4:PAL['4'],hi:PAL['5']};
+}
+function svgTex(w,h,rects){
+  const body=rects.map(function(r){return '<rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" fill="'+r[4]+'"'+(r[5]!=null?' fill-opacity="'+r[5]+'"':'')+'/>'}).join('');
+  return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'+body+'</svg>')+'")';
+}
+function bpTex(){
+  try{
+    const st=document.documentElement.style,K=TCOL.ink,G=TCOL.g,P2=TCOL.paper2;
+    const sep=mixHex(TCOL.dot,P2,.4),cal0=mixHex(G,TCOL.dot,.5);
+    st.setProperty('--tex-d75',svgTex(2,2,[[0,0,1,1,K],[1,1,1,1,K],[1,0,1,1,K],[0,1,1,1,K,.55]]));
+    st.setProperty('--tex-rule',svgTex(6,3,[[0,0,2,2,G]]));
+    st.setProperty('--tex-sep',svgTex(6,3,[[0,0,3,3,sep]]));
+    st.setProperty('--tex-pld',svgTex(2,2,[[0,0,1,1,P2]]));
+    st.setProperty('--tex-cal0',svgTex(4,4,[[0,0,1,1,cal0],[2,2,1,1,cal0]]));
+    st.setProperty('--tex-cal3',svgTex(2,2,[[0,0,1,1,K],[1,1,1,1,K]]));
+  }catch(e){}
+}
+let bpBooted=false; /* boot() 跑完后，切主题才需要全量重画（启动时的首次 applyTheme 只算色板） */
+function bpRemountSprites(){ /* 固定位置的像素图（顶栏 / 记录页 / 我的页 / 搜索框）按当前色板重画 */
+  const put=function(id,fn){const el=$(id);if(!el)return;el.innerHTML='';el.appendChild(fn())};
+  put('syncIcon',function(){return sprCanvas(SPR.sync,2)});
+  put('dogBook',function(){return petCanvas(2,'dogbook',2,PETPAL,{acc:false,idx:1})});
+  put('boneDeco',function(){return sprCanvas(SPR.bone,2)});
+  put('scrollIcon',function(){return sprCanvas(SPR.scroll,2)});
+  put('expIcon',function(){return sprCanvas(SPR.scroll,2)});
+  put('sleepCat',function(){return petCanvas(1,'catsleep',2,PETPAL,{acc:false,idx:0})});
+  const hh=$('hearts');if(hh){hh.innerHTML='';for(let i=0;i<3;i++)hh.appendChild(sprCanvas(SPR.heart,2))}
+  put('dBackIcon',function(){return sprCanvas(SPR.arrowL,2)});
+  put('pbBackIcon',function(){return sprCanvas(SPR.arrowL,2)});
+  put('personaAv',function(){return sprCanvas(SPR.catglass,3,PETPAL)});
+  const dp=$('dexPets');if(dp){dp.innerHTML='';dp.appendChild(petCanvas(1,'catface',2,PETPAL,{idx:0}));dp.appendChild(petCanvas(2,'dogface',2,PETPAL,{idx:1}));dp.appendChild(petCanvas(3,'dango',2,PETPAL,{idx:2}))}
+  const si=$('searchIc');if(si&&!si.firstChild)si.appendChild(sprCanvas(SPR.mag,2));
+}
+function bpThemeApply(){ /* 切主题：色板 + 纹理 + 已显示的全部画布立即重画（localStorage 里的 bpTheme 由 applyTheme 保存） */
+  bpThemePal();bpTex();
+  tGridBuilt=false; /* 主题卡上的爪印下次打开时按新色板重画 */
+  if(!bpBooted)return;
+  bpRemountSprites();
+  safe('dock',renderDock);safe('shelf',renderShelfBody);
+  safe('week',drawWeek);safe('mon',drawMon);
+  safe('log',function(){if(state.trackBuilt){updateTrack();renderLog()}});
+  safe('silo',renderSilo);safe('petcard',renderPetCard);
+  safe('report',renderReport);safe('ai',renderAI);
+  safe('me',renderMeExtras);safe('persona',updatePersonaUI);safe('trainer',refreshTrainer);safe('pp',renderPP);
+  if(dBook)renderDetail();
+  safe('petbox',function(){if($('petbox').classList.contains('on'))renderPetBox()});
+}
 function applyTheme(id,silent){
   const t=themeById(id);
   document.body.setAttribute('data-theme',t.id);
@@ -4646,6 +4939,7 @@ function applyTheme(id,silent){
   document.querySelectorAll('.tcard').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-id')===t.id)});
   if(!petsIntact())console.error('[BookPet] 自检：书宠本体与初始备份不一致（主题不会改动本体，请检查其他改动）');
   fxPal();
+  try{bpThemeApply()}catch(e){console.error('[BookPet] 主题色板重算失败',e)}
   if(!silent)toast('配色已切换 · '+t.name);
   fxEnter(!!silent); /* 三只书宠各自播放对应元素的入场动作（静默切换只重画配件） */
 }
@@ -5210,6 +5504,15 @@ function bind(){
   $('syncBtn').onclick=ensureBoundThenSync;
   $('meSyncBtn').onclick=ensureBoundThenSync;
   $('modeGrid').onclick=function(){state.shelfMode='grid';state.pageGrid=1;renderShelfBody()};
+  /* 书架搜索：边输入边筛（输入框是静态节点，重绘列表不会丢焦点）；× 与系统清除键一键清空 */
+  (function(){
+    const si=$('shelfSearch'),cl=$('searchClear');
+    if(!si)return;
+    si.addEventListener('input',function(){bpSearchInput(si.value)});
+    si.addEventListener('search',function(){bpSearchInput(si.value)});
+    si.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&si.value){ev.stopPropagation();bpClearSearch(false)}});
+    if(cl)cl.onclick=function(){bpClearSearch(true)};
+  })();
   $('modePaw').onclick=function(){state.shelfMode='paw';state.pagePaw=1;renderShelfBody()};
   document.querySelectorAll('#view-1 [data-rectab]').forEach(function(c){
     c.onclick=function(){setRecTab(c.getAttribute('data-rectab'))};
@@ -5338,10 +5641,10 @@ function bind(){
 /* ============ 动画循环 ============ */
 function loops(){
   const av=$('avatar');
-  av.appendChild(petCanvas(1,'catface',2,PAL,{idx:0}));
+  av.appendChild(petCanvas(1,'catface',2,PETPAL,{idx:0}));
   setInterval(function(){
     av.innerHTML='';
-    av.appendChild(petCanvas(1,Math.random()<0.4?'catface_b':'catface',2,PAL,{idx:0}));
+    av.appendChild(petCanvas(1,Math.random()<0.4?'catface_b':'catface',2,PETPAL,{idx:0}));
   },2600);
   setInterval(eatAnim,480);
   eatAnim();
@@ -5392,7 +5695,8 @@ function snapshot(){
 /* 手动添加的本地书：本地操作时间（开始/最近/看完/放生）随快照保存，刷新后同步记录不丢失 */
 sync:b.sync?{start:b.sync.start,last:b.sync.last,end:b.sync.end,endType:b.sync.endType}:undefined,
         /* 微读同步状态随快照保存：内部匹配键 / 每书同步状态 / 上次 readUpdateTime / 上次同步时间（重启后断点续传不丢） */
-        wrk:b.wrKey||'',ss:b.syncState||'',lru:+b.lastReadUpdateTime||0,lsa:+b.lastSyncedAt||0};
+        wrk:b.wrKey||'',ss:b.syncState||'',lru:+b.lastReadUpdateTime||0,lsa:+b.lastSyncedAt||0,
+        wc:b.wrCat||'',wt:b.wrT?{s:+b.wrT.s||0,l:+b.wrT.l||0,f:+b.wrT.f||0}:null}; /* 微读分类与阅读时间戳（报告兜底用） */
     }),
     heat:HEAT.slice(),
     /* 真实月度明细随备份导出 */
@@ -5401,7 +5705,7 @@ sync:b.sync?{start:b.sync.start,last:b.sync.last,end:b.sync.end,endType:b.sync.e
       pet:{chosen:state.pet.chosen,unlocked:state.pet.unlocked.slice(),cur:state.pet.cur,feedCnt:state.pet.feedCnt||{}},
       petForm:state.petForm||{},petBranch:state.petBranch||{},petStage:state.petStage||{},
       petW:state.petW||{},petW4:state.petW4||{},avoidGrains:state.avoidGrains||{},titleShow:state.titleShow||{},
-      badgeAt:state.badgeAt||{},badgeShow:state.badgeShow||{},
+      badgeAt:state.badgeAt||{},badgeShow:state.badgeShow||{},estOk:!!state.estOk,
       routeAt:state.routeAt||{},routeShow:state.routeShow||{},
       ui:{scan:document.querySelector('#swScan').classList.contains('on'),anim:document.querySelector('#swAnim').classList.contains('on')}
     }
@@ -5474,6 +5778,8 @@ function applyFoodRecord(b,r){
     if(r.ss==='done'||r.ss==='pending'||r.ss==='failed')b.syncState=r.ss; /* 每书同步状态 */
     if(r.lru)b.lastReadUpdateTime=+r.lru||0;
     if(r.lsa)b.lastSyncedAt=+r.lsa||0;
+    if(r.wc)b.wrCat=String(r.wc).slice(0,200); /* 微读分类 / 标签（配粮依据） */
+    if(r.wt&&typeof r.wt==='object')b.wrT={s:+r.wt.s||0,l:+r.wt.l||0,f:+r.wt.f||0}; /* 开始 / 最近阅读 / 读完时间戳 */
     if(r.id&&!b.id)b.id=String(r.id).slice(0,64);
     if(r.loc)b.local=true; /* 手动添加的本地书 */
     if(r.sync&&typeof r.sync==='object'){ /* 本地书与微读书的阅读时间线都随快照保存 */
@@ -5501,6 +5807,7 @@ function applyFoodRecord(b,r){
       }
     }
   /* 非自定义产粮的书：产粮为派生数据 · 由书名/标签自动生成，不读取备份里的旧配粮 */
+  if(b.wrCat&&!b.styleSet)b.food=matchFood(b); /* 分类已恢复：按「书名 + 作者 + 分类」重新认书风 */
 }
 function applySnapshot(d){
   if(!d||!Array.isArray(d.books)||(d.v!==1&&d.v!==2&&d.v!==3))return false;
@@ -5566,7 +5873,7 @@ function applySnapshot(d){
       if(s.addMin!=null)state.addMin=Math.max(5,Math.min(120,+s.addMin||25));
       if(s.addDay!=null)state.addDay=Math.max(0,Math.min(TODAY,+s.addDay));
       if(s.pawFilter==='all'||(+s.pawFilter>=1&&+s.pawFilter<=5))state.pawFilter=s.pawFilter;
-      if(s.perPage!=null&&[4,6,8,10].indexOf(+s.perPage)>=0)state.perPage=+s.perPage;
+      if(s.perPage!=null&&[4,5,6,8,10].indexOf(+s.perPage)>=0)state.perPage=+s.perPage;
       if(s.feedTotal!=null)state.feedTotal=Math.max(0,+s.feedTotal||0);
       if(s.styleMem&&typeof s.styleMem==='object'){const m={};for(const k in s.styleMem){if(Array.isArray(s.styleMem[k]))m[k]=s.styleMem[k]}state.styleMem=m}
       state.expLog=Array.isArray(s.expLog)?s.expLog.filter(function(e){return e&&typeof e==='object'}).slice(0,60).map(function(e){
@@ -5591,6 +5898,7 @@ function applySnapshot(d){
       state.badgeShow=(s.badgeShow&&typeof s.badgeShow==='object')?JSON.parse(JSON.stringify(s.badgeShow)):{};
       state.routeAt=(s.routeAt&&typeof s.routeAt==='object')?JSON.parse(JSON.stringify(s.routeAt)):{};
       state.routeShow=(s.routeShow&&typeof s.routeShow==='object')?JSON.parse(JSON.stringify(s.routeShow)):{};
+      state.estOk=!!s.estOk; /* 书籍时长兜底开关：随备份带走，清空阅读记录后为 false */
     }
     return true;
   }catch(e){return false}
@@ -5737,7 +6045,7 @@ function openPetInit(){
   SPECIES.forEach(function(s){
     const row=document.createElement('div');row.className='sprow pxc p1';
     const ic=document.createElement('span');ic.className='spic';
-    ic.appendChild(petCanvas(s.num,s.spr,3,PAL,{idx:s.num-1}));
+    ic.appendChild(petCanvas(s.num,s.spr,3,PETPAL,{idx:s.num-1}));
     row.appendChild(ic);
     const tx=document.createElement('span');tx.className='sptx';
     tx.innerHTML='<b>'+s.name+'</b><i>'+s.trainer+'</i><em>'+s.desc+'</em>';
@@ -5767,7 +6075,7 @@ function openFeedChooser(cb){
     const s=spById(n);
     const row=document.createElement('div');row.className='sprow pxc p1';
     const ic=document.createElement('span');ic.className='spic';
-    ic.appendChild(petCanvas(s.num,s.spr,2,PAL,{idx:s.num-1}));
+    ic.appendChild(petCanvas(s.num,s.spr,2,PETPAL,{idx:s.num-1}));
     row.appendChild(ic);
     const tx=document.createElement('span');tx.className='sptx';
     const ag=state.avoidGrains[n];
@@ -5971,7 +6279,7 @@ function renderMeSync(){
 function updatePersonaUI(){
   const p=monthPersona();
   const av=$('personaAv');
-  if(av){av.innerHTML='';av.appendChild(sprCanvas(p?SPR[p.ic]:SPR.spark,3,p?PAL:{'0':'#9a9284','.':null}))}
+  if(av){av.innerHTML='';av.appendChild(sprCanvas(p?SPR[p.ic]:SPR.spark,3,p?PAL:GRY))}
   const mmR=new Date().getMonth()+1;
   const nm=$('pnName');if(nm)nm.textContent=p?p.name:'未鉴定';
   const ds=$('pnDesc');if(ds)ds.textContent=p?(mmR+'月阅读人格 · '+p.cmt.slice(0,14)+' · AI推测仅供参考'):'数据不足 · AI推测仅供参考';
@@ -6078,6 +6386,33 @@ function wrFmtSec(sec){ /* Unix 秒 → 'YYYY-MM-DD HH:MM'（本机时区） */
 /* /shelf/sync：books[] 与 albums[] 入库，archive[] 不入库；
    总数 = books.length + albums.length +（mp 非空 ? 1 : 0）。
    读完只认 finishReading === 1（数字 1 / 布尔 true，字符串 "0" 绝不算）；最近阅读只认 readUpdateTime（Unix 秒） */
+/* 分类 / 标签字段归一：兼容字符串、字符串数组、{name}/{title}/{tagName} 对象数组 → 用 | 连接的一串 */
+function wrTxtList(v){
+  const out=[];
+  const push=function(s){s=String(s==null?'':s).trim();if(s&&out.indexOf(s)<0)out.push(s)};
+  if(v==null)return out;
+  const nm=function(e){return (e&&typeof e==='object')?wrFirst(['name','title','tagName','categoryName','text','label'],[e]):e};
+  if(Array.isArray(v)){v.forEach(function(e){push(nm(e))});return out}
+  if(typeof v==='object'){Object.keys(v).forEach(function(k){push(nm(v[k]))});return out}
+  push(v);return out;
+}
+function wrCatText(o){
+  const parts=[];
+  ['category','categories','cat','catName','categoryName','classify','genre','subCategory','subCate','tags','bookTags','tag'].forEach(function(k){
+    if(o==null||o[k]==null)return;
+    wrTxtList(o[k]).forEach(function(s){if(parts.indexOf(s)<0)parts.push(s)});
+  });
+  return parts.slice(0,8).join('|');
+}
+function wrTsSec(v){ /* 时间字段归一：Unix 秒 / 毫秒 / YYYY-MM-DD / YYYYMMDD → Unix 秒；无法识别返回 0 */
+  if(v==null)return 0;
+  if(typeof v==='string'){
+    const s=v.trim();
+    if(/^\d{8}$/.test(s)){const t=new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)).getTime();return isNaN(t)?0:Math.round(t/1000)}
+    if(/[.\-\/:]/.test(s)){const t=Date.parse(s.replace(/\//g,'-').replace(' ','T'));return isNaN(t)?0:Math.round(t/1000)}
+  }
+  return Math.round(wrSec(v));
+}
 function normalizeWeread(data){
   const roots=[wrObj(data),wrObj(data&&data.data)];
   let books=null,albums=null,archive=null,mp=false;
@@ -6100,6 +6435,8 @@ function normalizeWeread(data){
       a:String(wrFirst(['author','作者'],[o])||'佚名'),
       bookId:String(wrFirst(['bookId','book_id','id','albumId'],[o])||''),
       category:String(wrFirst(['category'],[o])||''),
+      cat:wrCatText(o),          /* 分类 / 标签（用于自动配粮） */
+      intro:String(wrFirst(['intro','description','desc','summary'],[o])||'').slice(0,300),
       upd:Math.round(wrSec(u)),hasUpd:u!=null,   /* 最近阅读时间：/shelf/sync 的 readUpdateTime */
       finishFlag:(f===1||f===true||f==='1')};
   };
@@ -6117,10 +6454,13 @@ function parseReadInfo(d){
   const minutes=Math.max(Math.round(wrSec(secRaw)/60),Math.round(wrSec(secB)/60));
   const fd=wrFirst(['finishedDate','finishTime','finishedTime'],cands);
   const finished=wrNonEmpty(fd)&&+fd!==0;
+  const finS=wrTsSec(fd),fin=(finS>1e8)?finS:0; /* 读完时间（只是布尔 / 开关值时视为未知） */
+  const last=wrTsSec(wrFirst(['readUpdateTime','lastReadTime','lastReadingTime','updateTime'],cands));
+  const cat=[r1,r0].map(wrCatText).filter(Boolean).join('|'); /* 单书接口若带分类 / 标签，也用于配粮 */
   const progRaw=wrFirst(['readingProgress','progress'],cands),prog=Math.max(0,+progRaw||0);
   const start=Math.round(wrSec(wrFirst(['readingBookDate'],cands)));
   const known=secRaw!=null||secB!=null||fd!=null||progRaw!=null;
-  return {minutes:minutes,finished:finished,reading:minutes>0||prog>0,start:start,known:known};
+  return {minutes:minutes,finished:finished,reading:minutes>0||prog>0,start:(start>1e8)?start:0,last:(last>1e8)?last:0,fin:fin,cat:cat,known:known};
 }
 /* 轻量进度 /book/getprogress：只读 book.readingTime / progress / finishTime / updateTime */
 function parseProgressLite(d){
@@ -6179,6 +6519,7 @@ function wrUpsertBook(r,pr){
     b={t:r.t,a:r.a,min:0,tags:[],st:'pend',seed:(cleanTitle(r.t).length*3)%7,rate:0,review:'',bookId:r.bookId||'',
       sync:{start:'—',last:'—',end:'—',endType:null},srcWeread:true,id:newBookId('wr_')};
     isNew=true;
+    if(r.cat)b.wrCat=String(r.cat).slice(0,200);
     const mem=(state.styleMem||{})[cleanTitle(r.t)];
     if(mem&&mem.length){b.styleTags=mem.slice();b.styleSet=true;applyStyleParts(b,stylePartsFromSel(mem),mem)}
     else b.food=matchFood(b);
@@ -6192,15 +6533,24 @@ function wrUpsertBook(r,pr){
   if(canMin&&minutes>0&&b.min!==minutes)b.min=minutes;
   if(canSt){
     let ns=null;
-    if((pr&&pr.finished)||r.finishFlag)ns='done';         /* 读完：仅以 finishReading===1 或 readinfo 的 finishedDate 为准 */
-    else if(pr&&(minutes>0||pr.reading))ns='feed';        /* 未读完但有时长 / 进度 / 更新时间 → 喂养中 */
-    else if(!pr)ns=(b.st==='pend'&&r.upd>0)?'feed':b.st;  /* 时长未到：readUpdateTime>0 即喂养中，否则保持现有四态，绝不降级 */
-    else if(b.srcWeread)ns='pend';                        /* 全 0 且未读完 → 待领养 */
+    if((pr&&pr.finished)||r.finishFlag)ns='done';         /* 读完：仅以 finishReading===1 或 readinfo 的 finishedDate 为准 → 已养成 */
+    else if(pr)ns=(minutes>0)?'feed':'pend';              /* 累计 ≥1 分钟 → 喂养中；0 分钟且未读完 → 待领养 */
+    else if(b.st!=='done'&&b.st!=='free'&&!(b.min>0))ns='pend'; /* 时长还没拉到：已知 0 分钟的不留在喂养中 */
     if(ns&&ns!==b.st)b.st=ns;
   }
-  if(!isNew&&!b.styleSet&&!b.local)b.food=matchFood(b); /* 手动添加的本地书：同步不改动其产粮 */
+  /* 配粮：手动定过风格 / 手动添加的本地书不改；其余按「书名 + 作者 + 分类 / 标签」重算，
+     之前因信息不足落到「杂粮碎」的书，一旦认出书风就换成对应标准粮（粮仓由书籍数据实时计算，投喂记录不受影响） */
+  let foodFixed=false;
+  if(!b.styleSet&&!b.local){
+    const cat=(pr&&pr.cat)||r.cat||'';
+    if(cat)b.wrCat=String(cat).slice(0,200);
+    const nf=matchFood(b);
+    if(nf&&nf.mode!=='unknown'&&(!b.food||b.food.mode==='unknown'))foodFixed=true;
+    b.food=nf;
+  }
+  if(r.upd>0){b.wrT=b.wrT||{};b.wrT.l=r.upd} /* 最近阅读时间：报告兜底用 */
   if(isNew||st0!==b.st)wrTouchTimeline(b);
-  return {b:b,isNew:isNew,stChanged:st0!==b.st};
+  return {b:b,isNew:isNew,stChanged:st0!==b.st,foodFixed:foodFixed};
 }
 /* 每书同步状态同时写在书上（界面 / 断点提示）和同步缓存里（清空书架后仍可续传） */
 function wrSetSync(b,key,st){b.syncState=st.state;b.lastReadUpdateTime=st.upd||0;b.lastSyncedAt=st.at||0}
@@ -6240,10 +6590,14 @@ function wrApplyProgress(cfg,item,pr,fromNet){
       u.b.sync=u.b.sync||{start:'—',last:'—',end:'—',endType:null};
       if(item.upd>0)u.b.sync.last=wrFmtSec(item.upd); /* 最近阅读 = /shelf/sync 的 readUpdateTime */
       if(pr.start>0&&(!u.b.sync.start||u.b.sync.start==='—'))u.b.sync.start=wrFmtSec(pr.start); /* readingBookDate = 开始阅读 */
+      const t=u.b.wrT=u.b.wrT||{}; /* 时间戳（Unix 秒）：开始 / 最近阅读 / 读完 —— 报告按月兜底统计用 */
+      if(pr.last>0)t.l=pr.last;else if(item.upd>0)t.l=item.upd;
+      if(pr.fin>0)t.f=pr.fin;
+      if(pr.start>0)t.s=pr.start;
     }
   }
   if(u.b.srcWeread)wrSetSync(u.b,key,cfg.bookSync[key]);
-  return {delta:delta,refresh:u.isNew||u.stChanged||fromNet};
+  return {delta:delta,refresh:u.isNew||u.stChanged||fromNet||u.foodFixed,foodFixed:u.foodFixed};
 }
 /* 单本失败：状态记 failed，保留上次时长（没有则先记 0），下次同步优先续传 */
 function wrMarkFailed(cfg,item){
@@ -6251,6 +6605,17 @@ function wrMarkFailed(cfg,item){
   cfg.bookSync[item.key]={state:'failed',upd:item.upd||0,hasUpd:item.hasUpd,at:old?old.at:0,min:old?old.min:0,finished:!!(old&&old.finished)||item.finishFlag};
   const b=wrFindBook(item);
   if(b&&b.srcWeread)wrSetSync(b,item.key,cfg.bookSync[item.key]);
+}
+/* 四态归类复核：累计 0 分钟且未读完、未被手动改过的微读书 → 待领养；≥1 分钟 → 喂养中；已养成 / 放生不动。
+   每次同步结束和每次启动都会跑一遍，四态数量与列表随之刷新 */
+function wrNormalizeStates(){
+  let n=0;
+  BOOKS.forEach(function(b){
+    if(!b.srcWeread||b.stManual||b.st==='done'||b.st==='free')return;
+    const ns=(b.min>0)?'feed':'pend';
+    if(b.st!==ns){b.st=ns;wrTouchTimeline(b);n++}
+  });
+  return n;
 }
 /* 待续传：微读来源且同步状态不是 done 的书（pending / failed） */
 function wrPendingCount(){let n=0;BOOKS.forEach(function(x){if(x.srcWeread&&x.syncState&&x.syncState!=='done')n++});return n}
@@ -6431,6 +6796,7 @@ function doWipe(sel,n){
   else if(sel.rates){BOOKS.forEach(function(b){b.rate=0;b.review=''})}
   if(sel.reading){
     for(let i=0;i<HEAT.length;i++)HEAT[i]=0;
+    state.estOk=false; /* 书籍时长兜底一并关闭：年度 / 月度回到 0，直到下次同步 */
     state.months={}; /* 历史月度明细一并清空：年度图回到空状态 */
     try{const c=loadWereadCfg();c.rd={};c.dayBase={};c.deltaByDay={};delete c.rdYear;saveWereadCfg(c)}catch(e){} /* 微读每日贡献与统计缓存同步清零 */
   }
@@ -6489,11 +6855,12 @@ async function syncWeread(){
     else{btn.disabled=false;btn.textContent='立即同步'}
     renderWeread();
   };
-  let shelfDone=false,N=0,total=0,fetched=0,cached=0,failed=0,deltaSum=0;
+  let shelfDone=false,N=0,total=0,fetched=0,cached=0,failed=0,deltaSum=0,foodFix=0;
   const shelfText=function(){return (total>0?'书架已同步 '+total+' 本':'书架为空（微读书架上没有书籍）')};
   const resultText=function(pend,extra){
     let s=shelfText()+'；本次时长成功 '+fetched+' 本'+(cached?'（'+cached+' 本未变化已跳过）':'')+'，待续传 '+pend+' 本';
     if(failed>0)s+='（'+failed+' 本拉取失败，下次同步自动重试）';
+    if(foodFix>0)s+='，'+foodFix+' 本按书风修正了配粮';
     return s+(extra||'');
   };
   try{
@@ -6518,8 +6885,9 @@ async function syncWeread(){
     let added=0;
     list.forEach(function(item){
       wrMigrateLegacy(cfg,item);
-      const u=wrUpsertBook(item,null); /* 先入库：四态不降级、分钟不回退 */
+      const u=wrUpsertBook(item,null); /* 先入库：分钟不回退，0 分钟的书归待领养 */
       if(u.isNew)added++;
+      if(u.foodFixed)foodFix++;
       if(!u.b.srcWeread)return;
       const st=cfg.bookSync[item.key];
       /* 已完成且未变化：老书直接标 done；新入库的书先不标，留给下一步用缓存值补上分钟 */
@@ -6561,6 +6929,7 @@ async function syncWeread(){
       }
       if(pr){
         const ap=wrApplyProgress(cfg,item,pr,fromNet);
+        if(ap.foodFixed)foodFix++; /* 时长 / 分类到账后认出书风：杂粮碎 → 标准粮 */
         if(ap.delta>0)deltaSum+=wrCreditDelta(cfg,ap.delta); /* 首次见到的书只记基准，不算今日 */
         if(fromNet){
           cfg.resumeAt={idx:i,bookId:item.bookId||'',title:item.t,at:Date.now()}; /* 断点：最后成功的 bookId / 索引 */
@@ -6597,6 +6966,8 @@ async function syncWeread(){
     }
     cfg.lastStatus=(stopped?'已停止同步。':(rateHit?'触发限流，已停止同步。':''))+resultText(pend,rdNote)+(deltaSum>0&&!wrServerDaily()?' · 今日 +'+deltaSum+' 分钟':'')+(rateHit?'，请 15 分钟后再试（冷却结束后从断点继续）':'');
     if(rateHit){cfg.cooldownUntil=Date.now()+WR_CD_MS;startCooldownUI()}
+    wrNormalizeStates(); /* 同步结束：按「0 分钟 = 待领养 / ≥1 分钟 = 喂养中」复核全部微读书 */
+    state.estOk=shelfDone; /* 书架同步过：阅读统计接口不可用时，允许用书籍累计时长兜底 */
     saveWereadCfg(cfg);saveData();
     refreshAll();
     toast((stopped?'已停止同步':(rateHit?'触发限流，已停止同步':'同步完成'))+' · '+shelfText()+' · 时长成功 '+fetched+' 本 · 待续传 '+pend+' 本'+(rateHit?' · 请 15 分钟后再试':''),3600);
@@ -6613,6 +6984,8 @@ async function syncWeread(){
       msg=shelfDone?('书架已同步 '+total+' 本，但后续处理中断：'+friendly+'（已入库数据已保留，可重新同步）'):('同步失败：书架未更新（本机已保留 '+BOOKS.length+' 本）· '+friendly);
     }
     cfg.lastStatus=msg;
+    wrNormalizeStates();
+    state.estOk=shelfDone;
     saveWereadCfg(cfg);saveData();
     wrLiveMsg=null;
     refreshAll();
@@ -6649,7 +7022,7 @@ function syncRestoredUI(){
 }
 function safe(label,fn){try{fn()}catch(e){console.error('[BookPet] '+label+' 渲染/执行失败：',e)}}
 /* ============ App 内热更新（OTA HTML · 不丢 localStorage）============ */
-const BP_APP_VER=(function(){const m=document.querySelector('meta[name="bp-version"]');return m?m.getAttribute('content'):'1.4.4'})();
+const BP_APP_VER=(function(){const m=document.querySelector('meta[name="bp-version"]');return m?m.getAttribute('content'):'1.4.5'})();
 function hotBase(){try{return (localStorage.getItem('bpHotBase')||'').trim()}catch(e){return ''}}
 function cvVer(a,b){a=String(a).split('.');b=String(b).split('.');for(let i=0;i<Math.max(a.length,b.length);i++){const x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
 function hotRenderUI(){
@@ -6725,22 +7098,9 @@ function boot(){
   }
   normalizePetState(); /* 刷新后：先修复书宠字段，再渲染档案/宠物箱 */
   if(ensureBookIds())saveData();
-  $('syncIcon').appendChild(sprCanvas(SPR.sync,2));
-  $('dogBook').appendChild(petCanvas(2,'dogbook',2,PAL,{acc:false,idx:1}));
-  $('boneDeco').appendChild(sprCanvas(SPR.bone,2));
-  $('scrollIcon').appendChild(sprCanvas(SPR.scroll,2));
-  $('expIcon').appendChild(sprCanvas(SPR.scroll,2));
-  $('sleepCat').appendChild(petCanvas(1,'catsleep',2,PAL,{acc:false,idx:0}));
+  bpRemountSprites(); /* 固定位置的像素图（切主题时按新色板重画）· 图鉴行三只同屏：按位置 / 性格错开微反应 */
   bpAvatar(); /* 「我的」页头像：应用图标（像素小云朵书宠精灵） */
-  const pn0=$('personaAv');if(pn0)pn0.innerHTML='';
-  const hh=$('hearts');for(let i=0;i<3;i++)hh.appendChild(sprCanvas(SPR.heart,2));
-
-  $('dBackIcon').appendChild(sprCanvas(SPR.arrowL,2));
-  $('pbBackIcon').appendChild(sprCanvas(SPR.arrowL,2));
-  $('personaAv').appendChild(sprCanvas(SPR.catglass,3));
-  $('dexPets').appendChild(petCanvas(1,'catface',2,PAL,{idx:0})); /* 图鉴行三只同屏：按位置 / 性格错开微反应 */
-  $('dexPets').appendChild(petCanvas(2,'dogface',2,PAL,{idx:1}));
-  $('dexPets').appendChild(petCanvas(3,'dango',2,PAL,{idx:2}));
+  wrNormalizeStates(); /* 启动复核：0 分钟未读完的微读书归入待领养 */
   [1,2,3].forEach(function(sp){
     if(state.pet.unlocked.indexOf(sp)<0)return;
     const lv=petLevelOf(sp);
@@ -6777,6 +7137,7 @@ function boot(){
   if(q.get('feed')){HEAT[TODAY]=Math.min(state.goal,Math.max(0,+q.get('feed')));refreshStats();}
   if(q.get('view'))setView(Math.min(4,Math.max(0,+q.get('view'))));
   else renderShelfBody();
+  bpBooted=true;
 }
 boot();
 try{bpInitHot()}catch(e){console.error('[HOT] 初始化失败',e)}
