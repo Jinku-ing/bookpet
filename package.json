@@ -1,6 +1,6 @@
 {
   "name": "bookpet-app",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "纸间星轨 PAPER ORBIT · 阅读记录 App（Capacitor 打包 Android APK，支持应用内热更新 HTML）",
   "scripts": {
